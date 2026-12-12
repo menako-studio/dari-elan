@@ -201,7 +201,7 @@ Every content photo uses the develop effect: from 10px blur to sharp over 1.1s, 
 Personal room only, bottom-right, paper 95% with a rule border. "Sound off" / "Sound on" words, track name in muted, "Next". Silent until asked.
 
 ### Intro Curtain
-First visit per session: paper curtain with the pink brandmark and italic tagline, lifts after 1.1s over 0.9s. CSS-only, skipped under reduced motion and without JS.
+First visit per session: paper curtain with the pink brandmark and italic tagline. The mark fades in over 0.7s and out at 0.95-1.25s, before the paper lifts at 1.2s over 0.8s, so the tagline never overlaps the page's text. CSS-only, skipped under reduced motion and without JS.
 
 ## Do's and Don'ts
 
