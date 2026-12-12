@@ -66,29 +66,35 @@
   }
 }
 
-/* Wall-label voice: Inter, sentence case, never smaller than 14px */
-.label {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  letter-spacing: 0.005em;
+/* Wall-label voice: Inter, sentence case, never smaller than 14px.
+   In a layer so text-* utilities can raise the size (unlayered CSS would beat them). */
+@layer components {
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+  }
 }
 
-/* Photographs develop like a print: from paper-soft to sharp, once */
+/* Photographs develop like a print: from paper-soft to sharp, once.
+   data-loaded is set by the layout's inline script as soon as the image arrives. */
 .develop {
   opacity: 0;
-  filter: blur(10px);
-  transition:
-    opacity 1.1s var(--ease-gallery),
-    filter 1.1s var(--ease-gallery);
+  transition: opacity 1.1s var(--ease-gallery);
 }
 .develop[data-loaded="true"] {
   opacity: 1;
-  filter: blur(0);
+  animation: develop 1.1s var(--ease-gallery);
 }
-/* A blurred preview is already on the wall: keep it visible, only sharpen */
+/* A blurred preview is already on the wall with clean edges: show it, sharpen only on arrival */
 .develop[data-preview="true"] {
   opacity: 1;
+}
+@keyframes develop {
+  from {
+    filter: blur(10px);
+  }
 }
 
 /* First-visit curtain: CSS-only so it never waits for hydration */
@@ -130,6 +136,7 @@ html.intro-seen .intro-curtain {
     opacity: 1;
     filter: none;
     transition: none;
+    animation: none;
   }
   *,
   *::before,

@@ -77,14 +77,15 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
             {shown.map((w, i) => (
               <li key={w.id}>
                 <button type="button" onClick={() => open(i)} className="group block w-full cursor-pointer text-left">
-                  <span className="relative block aspect-[3/2] overflow-hidden bg-paper-deep">
+                  {/* Dim on the frame: .develop owns the photo's own opacity */}
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-paper-deep transition-opacity duration-500 group-hover:opacity-85">
                     <Photo
                       src={w.cover}
                       blurDataURL={w.blur}
                       alt=""
                       fill
                       sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-cover transition-opacity duration-500 group-hover:opacity-85"
+                      className="object-cover"
                     />
                   </span>
                   <span className="label mt-3 block text-[0.9375rem]">
