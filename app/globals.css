@@ -1,66 +1,136 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    /* Brand Color Palette (BIM Brand Guideline) */
-    --brand-bg: #FFFDF4;
-    --brand-pink: #D36F83;
-    --brand-pink-light: #F191A9;
-    --brand-pink-soft: #FFB2C4;
-    --brand-card: #E5DED4;
-    --brand-ink: #111111;
-    --brand-muted: #606060;
-    --brand-border: #E8E2D9;
+/* dari elan BIM: warm ivory paper, soft ink, Nostalgia Pink; Garamond + Inter */
+@theme {
+  --color-paper: #fffdf4;
+  --color-paper-deep: #f3efe3;
+  --color-ink: #1b1a17;
+  --color-muted: #5c574e;
+  --color-rule: #ddd6c6;
+  --color-pink: #d36f83;
+  --color-pink-deep: #a84a5e;
 
-    /* Brand Typography Standard */
-    --font-inter: var(--font-inter, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-    --font-garamond: var(--font-garamond, "Garamond Premiere Pro", "EB Garamond", Garamond, Georgia, serif);
-    --font-suisse: var(--font-inter, Inter, sans-serif);
-    --font-times: var(--font-garamond, "EB Garamond", serif);
-    --font-unica: "LL Unica 77", "Courier New", monospace;
-    --font-poynter: var(--font-garamond, "EB Garamond", serif);
+  --font-serif: var(--font-garamond), "Garamond Premiere Pro", Garamond, Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --ease-gallery: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-rule) var(--color-paper);
   }
 
   body {
-    background-color: var(--brand-bg);
-    color: var(--brand-ink);
-    font-family: var(--font-garamond);
+    font-family: var(--font-serif);
+    font-size: 1.1875rem; /* 19px: Garamond reads small, so body sits above 18px */
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    margin: 0;
-    padding: 0;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: #D36F83;
-    color: #FFFFFF;
+    background: var(--color-pink);
+    color: #fff;
   }
 
-  *:not(#ambient-audio-player, #ambient-audio-player *) {
+  :focus-visible {
+    outline: 2px solid var(--color-pink-deep);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* BIM: square corners everywhere */
+  *,
+  *::before,
+  *::after {
     border-radius: 0 !important;
   }
 }
 
-.font-inter {
-  font-family: var(--font-inter);
+/* Wall-label voice: Inter, sentence case, never smaller than 14px */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
 }
 
-.font-garamond {
-  font-family: var(--font-garamond);
+/* Photographs develop like a print: from paper-soft to sharp, once */
+.develop {
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    opacity 1.1s var(--ease-gallery),
+    filter 1.1s var(--ease-gallery);
+}
+.develop[data-loaded="true"] {
+  opacity: 1;
+  filter: blur(0);
 }
 
-.font-suisse {
-  font-family: var(--font-inter);
+/* First-visit curtain: CSS-only so it never waits for hydration */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  pointer-events: none;
+  animation: curtain-lift 0.9s var(--ease-gallery) 1.1s forwards;
+}
+.intro-curtain > div {
+  animation: curtain-mark 1s var(--ease-gallery) both;
+}
+html.intro-seen .intro-curtain {
+  display: none;
 }
 
-.font-times {
-  font-family: var(--font-garamond);
+@keyframes curtain-lift {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes curtain-mark {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
-.font-unica {
-  font-family: var(--font-unica);
-}
-
-.font-poynter {
-  font-family: var(--font-garamond);
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none;
+  }
+  .develop {
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

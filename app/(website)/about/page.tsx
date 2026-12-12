@@ -1,218 +1,107 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { Metadata } from "next";
 import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import Brandmark from "@/components/Brandmark";
+import Photo from "@/components/Photo";
+import { CONTACT_EMAIL } from "@/lib/works";
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-50px" },
-  transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-} as const;
+export const metadata: Metadata = { title: "About" };
+
+const APPROACH = [
+  {
+    title: "Human connection",
+    body: "Photography is never about extracting an image; it is about building mutual stillness. Before releasing the shutter, I listen to the natural cadence of the person and the place.",
+  },
+  {
+    title: "Light and tone",
+    body: "Shadow is not the absence of light, but its co-author. I work with soft, natural light so the photographs feel like quiet, lingering memories.",
+  },
+  {
+    title: "Space",
+    body: "I watch how a room, a wall or a horizon holds the body. Every line is composed to give the moment room to breathe.",
+  },
+];
+
+const ELSEWHERE = [
+  { href: "https://www.instagram.com/elanbudikusumah", label: "Instagram", handle: "@elanbudikusumah" },
+  { href: "https://www.behance.net/elanobrokoli", label: "Behance", handle: "elanobrokoli" },
+  { href: "https://www.linkedin.com/in/elan-budikusumah-764072140/", label: "LinkedIn", handle: "Elan Budikusumah" },
+];
 
 export default function AboutPage() {
   return (
-    <div className="w-full bg-[#FFFDF4]">
-      {/* Category Header */}
-      <motion.section
-        {...fadeInUp}
-        className="w-full border-b-[0.5px] border-neutral-300 py-6 text-center"
-      >
-        <h2 className="font-suisse text-[10px] uppercase tracking-[0.3em] text-[#111111]">
-          ABOUT & MANIFESTO — ELAN BUDIKUSUMAH
-        </h2>
-      </motion.section>
+    <>
+      <section className="relative h-[70svh] min-h-[420px] w-full overflow-hidden bg-ink">
+        <Image src="/images/slowly.jpg" alt="Light moving across dark water" fill priority sizes="100vw" className="object-cover" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
+        {/* BIM placement B: wordmark lower-left of the photograph */}
+        <BrandLogo className="absolute bottom-8 left-5 h-10 w-auto text-white md:bottom-12 md:left-8 md:h-14" />
+      </section>
 
-      {/* 1. Hero Full-Bleed Landscape */}
-      <section className="w-full relative overflow-hidden bg-neutral-900">
-        <motion.div
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full aspect-[21/9] min-h-[380px] relative"
-        >
-          <Image
-            src="/images/slowly.jpg"
-            alt="Slowly by Elan Budikusumah"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-8 md:p-16 z-10">
-            <span className="font-suisse text-[10px] uppercase tracking-[0.3em] text-white/80">
-              BANDUNG, INDONESIA — 2024
-            </span>
+      <section className="mx-auto grid max-w-[1600px] gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
+        <div className="md:col-span-7">
+          <Brandmark className="mb-8 h-14 w-auto text-pink" />
+          <h1 className="max-w-[20ch] font-serif text-[2.25rem] leading-[1.15] md:text-[3.25rem]">
+            &ldquo;to be the link between humans and memories.&rdquo;
+          </h1>
+        </div>
+        <div className="max-w-[36rem] space-y-5 md:col-span-5 md:pt-24">
+          <p>
+            Hi, I&rsquo;m Elan Budikusumah, a photographer based in Bali, Indonesia, and a visual storyteller
+            dedicated to quiet observation. Most days you will find me documenting human gestures, homes and
+            light.
+          </p>
+          <p>
+            Every project begins with listening: understanding what needs to be held in a photograph before
+            turning the lens toward the light.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-rule bg-paper-deep/50">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-20 md:grid-cols-3 md:gap-16 md:px-8 md:py-28">
+          <h2 className="sr-only">How I work</h2>
+          {APPROACH.map((a) => (
+            <div key={a.title}>
+              <h3 className="font-serif text-[1.75rem] leading-tight">{a.title}</h3>
+              <p className="mt-4 text-muted">{a.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1600px] items-end gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
+        <figure className="md:col-span-4">
+          {/* Source portrait is 276px: never shown larger than that */}
+          <div className="relative aspect-square w-full max-w-[276px] overflow-hidden bg-paper-deep">
+            <Photo src="/images/elan.jpeg" alt="Elan Budikusumah" fill sizes="276px" className="object-cover" />
           </div>
-        </motion.div>
-      </section>
-
-      {/* 2. The Manifesto Section */}
-      <section className="max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-36 border-b-[0.5px] border-neutral-300">
-        <motion.div
-          {...fadeInUp}
-          className="max-w-4xl mx-auto text-center flex flex-col items-center"
-        >
-          <Brandmark className="h-10 w-auto text-[#D36F83] mb-6 opacity-90" />
-          <span className="font-suisse text-[10px] uppercase tracking-[0.3em] text-neutral-400 block mb-6">
-            THE MANIFESTO
-          </span>
-          <p className="font-times text-2xl md:text-4xl leading-relaxed text-[#111111] font-normal mb-8">
-            “to be the link between humans and memories.”
+          <figcaption className="label mt-3 text-muted">Elan Budikusumah</figcaption>
+        </figure>
+        <div className="md:col-span-7 md:col-start-6">
+          <h2 className="font-serif text-[2rem] leading-tight md:text-[2.75rem]">Let&rsquo;s make something to remember.</h2>
+          <p className="mt-5 max-w-[34rem] text-muted">
+            Based between Ubud and Canggu, available across Indonesia and beyond. Tell me about the people, the
+            place and the feeling you want to keep.
           </p>
-          <p className="font-times text-neutral-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-            Hi, I’m Elan Budikusumah. A Bali-based photographer dedicated to quiet observation. Most days, you’ll find me documenting human gestures, architecture, and light across Indonesia.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* 3. 3-Column Philosophy Grid */}
-      <section className="max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-32 border-b-[0.5px] border-neutral-300">
-        <motion.div {...fadeInUp} className="mb-16">
-          <span className="font-suisse text-[10px] uppercase tracking-[0.3em] text-neutral-500 block mb-2">
-            THREE PILLARS
-          </span>
-          <h3 className="font-suisse text-2xl md:text-3xl tracking-tight text-[#111111]">
-            MY APPROACH TO THE CRAFT
-          </h3>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
-          {/* Pillar 1 */}
-          <motion.div
-            {...fadeInUp}
-            className="pt-6 border-t-[0.5px] border-neutral-300"
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="label mt-8 inline-block border border-ink px-6 py-3 text-base transition-colors hover:bg-ink hover:text-paper"
           >
-            <span className="font-suisse text-[10px] uppercase tracking-[0.2em] text-neutral-400 block mb-4">
-              01 / INTENTION
-            </span>
-            <h4 className="font-suisse text-lg tracking-tight mb-4 text-[#111111]">
-              Human Connection
-            </h4>
-            <p className="font-times text-neutral-600 text-sm leading-relaxed">
-              Photography is never about extracting an image; it is about building mutual stillness. Before releasing the shutter, I listen to the natural cadence of the subject and landscape.
-            </p>
-          </motion.div>
-
-          {/* Pillar 2 */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-6 border-t-[0.5px] border-neutral-300"
-          >
-            <span className="font-suisse text-[10px] uppercase tracking-[0.2em] text-neutral-400 block mb-4">
-              02 / ATMOSPHERE
-            </span>
-            <h4 className="font-suisse text-lg tracking-tight mb-4 text-[#111111]">
-              Chiaroscuro & Tone
-            </h4>
-            <p className="font-times text-neutral-600 text-sm leading-relaxed">
-              Shadow is not the absence of light, but its co-author. I embrace deep contrast and warm natural highlights to create images that feel like quiet lingering memories.
-            </p>
-          </motion.div>
-
-          {/* Pillar 3 */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-6 border-t-[0.5px] border-neutral-300"
-          >
-            <span className="font-suisse text-[10px] uppercase tracking-[0.2em] text-neutral-400 block mb-4">
-              03 / ARCHITECTURE
-            </span>
-            <h4 className="font-suisse text-lg tracking-tight mb-4 text-[#111111]">
-              Spatial Geometry
-            </h4>
-            <p className="font-times text-neutral-600 text-sm leading-relaxed">
-              Observing how tropical structure anchors the human body. Every line, timber slat, and horizon line is composed to evoke emotional resonance and equilibrium.
-            </p>
-          </motion.div>
+            Write to Elan
+          </a>
+          <ul className="label mt-12 grid gap-3 border-t border-rule pt-6 text-base sm:grid-cols-3">
+            {ELSEWHERE.map((e) => (
+              <li key={e.href}>
+                <a href={e.href} target="_blank" rel="noopener noreferrer" className="group block hover:text-pink-deep">
+                  <span className="block">{e.label}</span>
+                  <span className="text-muted group-hover:text-pink-deep">{e.handle}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
-      {/* 4. Journey & Integrated Social Links Section */}
-      <section className="max-w-[1400px] mx-auto px-6 md:px-12 py-24 md:py-36">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-          {/* Left: Textured background with overlapping portrait */}
-          <motion.div
-            {...fadeInUp}
-            className="md:col-span-7 relative"
-          >
-            <div className="w-full aspect-[4/3] bg-neutral-200 p-8 md:p-12 relative overflow-hidden border-[0.5px] border-neutral-300">
-              <div className="absolute inset-0 bg-[#EFECE6] opacity-90" />
-              <div className="relative z-10 w-4/5 aspect-[3/4] ml-auto overflow-hidden border-[0.5px] border-neutral-300 bg-neutral-800">
-                <Image
-                  src="/images/elan.jpeg"
-                  alt="Elan Budikusumah portrait"
-                  fill
-                  sizes="(max-width: 768px) 80vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right: Integrated Copy & Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 flex flex-col justify-center"
-          >
-            <span className="font-suisse text-[10px] uppercase tracking-[0.3em] text-neutral-400 block mb-3">
-              LOCATION & CONNECTIVITY
-            </span>
-            <h3 className="font-suisse text-2xl md:text-3xl tracking-tight mb-6 text-[#111111]">
-              Based in Bali, Documenting Globally
-            </h3>
-            <div className="space-y-4 font-times text-neutral-600 text-base leading-relaxed">
-              <p>
-                Based between Ubud and Canggu, Elan collaborates with high-end editorial publications, architecture studios, and private collectors.
-              </p>
-              <p>
-                Every project begins with listening—understanding what emotion needs to be held in physical form before turning the lens toward the light.
-              </p>
-            </div>
-            
-            {/* Integrated Social Links */}
-            <div className="mt-8 pt-6 border-t-[0.5px] border-neutral-300 font-suisse text-xs uppercase tracking-wider space-y-3">
-              <span className="text-neutral-400 block mb-2">ONLINE PORTFOLIOS & SOCIALS:</span>
-              <div className="flex flex-wrap gap-4">
-                <a 
-                  href="https://www.instagram.com/elanbudikusumah" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="px-3 py-1.5 border-[0.5px] border-neutral-300 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
-                >
-                  Instagram ↗
-                </a>
-                <a 
-                  href="https://www.behance.net/elanobrokoli" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="px-3 py-1.5 border-[0.5px] border-neutral-300 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
-                >
-                  Behance ↗
-                </a>
-                <a 
-                  href="https://www.linkedin.com/in/elan-budikusumah-764072140/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="px-3 py-1.5 border-[0.5px] border-neutral-300 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
-                >
-                  LinkedIn ↗
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

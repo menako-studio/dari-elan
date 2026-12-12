@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: dari elan",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Ivory Paper", "canonical": "#FFFDF4", "tonalRamp": ["#2E2C25", "#4A473D", "#6B6757", "#8F8A77", "#B5AF9A", "#D7D1BD", "#EFEBDC", "#FFFDF4"] },
+      "paper-deep": { "role": "neutral", "displayName": "Deep Paper", "canonical": "#F3EFE3", "tonalRamp": ["#2B2920", "#46433A", "#666152", "#8A8470", "#AFA892", "#D0CAB5", "#E6E1D2", "#F3EFE3"] },
+      "ink": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#1B1A17", "tonalRamp": ["#1B1A17", "#33312C", "#4D4A43", "#69655C", "#888378", "#A9A498", "#CBC7BC", "#ECEAE3"] },
+      "muted": { "role": "neutral", "displayName": "Warm Grey", "canonical": "#5C574E", "tonalRamp": ["#1F1D1A", "#38352F", "#5C574E", "#7A756B", "#99948A", "#B8B4AA", "#D6D3CB", "#F1EFEA"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#DDD6C6", "tonalRamp": ["#2D2A22", "#4A463A", "#6C6655", "#918A75", "#B5AE99", "#DDD6C6", "#EBE6DA", "#F7F4EC"] },
+      "pink": { "role": "primary", "displayName": "Nostalgia Pink", "canonical": "#D36F83", "tonalRamp": ["#3A1820", "#5E2635", "#843649", "#A84A5E", "#D36F83", "#E29AA8", "#EEC3CB", "#F9E9EC"] },
+      "pink-deep": { "role": "primary", "displayName": "Pressed Rose", "canonical": "#A84A5E", "tonalRamp": ["#2E1218", "#4C1D28", "#6E2B3B", "#A84A5E", "#C2687B", "#D8949F", "#EBC2C9", "#F8E8EB"] },
+      "photo-white": { "role": "neutral", "displayName": "Photo White", "canonical": "#FFFFFF", "tonalRamp": ["#1A1A1A", "#3A3A3A", "#5C5C5C", "#7F7F7F", "#A3A3A3", "#C7C7C7", "#E6E6E6", "#FFFFFF"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Room titles. 2.75rem mobile, 4.5rem desktop." },
+      "headline": { "displayName": "Headline", "purpose": "Section statements and the footer line. 2rem mobile, 2.75rem desktop." },
+      "title": { "displayName": "Title", "purpose": "Work titles in room lists (1.875rem mobile). Viewer title is 1.375rem at 500." },
+      "tagline": { "displayName": "Tagline", "purpose": "Italic brand tagline only." },
+      "body": { "displayName": "Body", "purpose": "Elan's words. Floor: 19px at 1.6; max width 32-36rem." },
+      "label": { "displayName": "Wall Label", "purpose": "Inter sentence case for nav, captions, controls. 15px default, 16px for actions." },
+      "label-min": { "displayName": "Label Floor", "purpose": "The smallest permitted text (14px). Never smaller, never tracked caps." }
+    },
+    "shadows": [
+      { "name": "photo-label", "value": "0 1px 14px rgba(0,0,0,0.5)", "purpose": "text-shadow for white text over photographs; always paired with a scrim." },
+      { "name": "photo-header", "value": "0 1px 10px rgba(0,0,0,0.45)", "purpose": "text-shadow for the header while it floats over the home photograph." }
+    ],
+    "scrims": [
+      { "name": "top", "value": "linear-gradient(to bottom, rgba(0,0,0,0.45), transparent)", "purpose": "Behind the header on full-bleed photos (160px tall)." },
+      { "name": "bottom", "value": "linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.45-0.55), transparent)", "purpose": "Behind the index and tagline on the home wall (full height mobile, 75% desktop)." },
+      { "name": "left", "value": "linear-gradient(to right, rgba(0,0,0,0.35), transparent)", "purpose": "Behind the index column on the home wall (60% width)." }
+    ],
+    "motion": [
+      { "name": "ease-gallery", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one easing for every transition." },
+      { "name": "crossfade", "value": "700ms", "purpose": "Home wall and viewer frame crossfades; wall also settles scale 1.03 to 1." },
+      { "name": "develop", "value": "1100ms opacity + blur(10px to 0)", "purpose": "Photographs develop once on load." },
+      { "name": "story", "value": "500ms opacity + 12px rise", "purpose": "Story panel open/close in the viewer." },
+      { "name": "wall-cycle", "value": "6000ms", "purpose": "Home wall auto-advance; pauses on index hover/focus, off under reduced motion." },
+      { "name": "curtain", "value": "1000ms mark in, lift 900ms after 1100ms", "purpose": "First-visit brandmark curtain, once per session." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse; curtain and develop removed." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The one bordered action: Work with Elan, print inquiries.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Work with Elan</a>",
+      "css": ".ds-btn-outline { display: inline-block; font-family: Inter, -apple-system, sans-serif; font-size: 1rem; line-height: 1.45; color: #1B1A17; background: transparent; border: 1px solid #1B1A17; border-radius: 0; padding: 10px 20px; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-btn-outline:hover { background: #1B1A17; color: #FFFDF4; } .ds-btn-outline:focus-visible { outline: 2px solid #A84A5E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Default action: underlined label with a pink underline.",
+      "html": "<a class=\"ds-link\" href=\"#\">View 6 photographs</a>",
+      "css": ".ds-link { font-family: Inter, -apple-system, sans-serif; font-size: 1rem; color: #1B1A17; text-decoration: underline; text-decoration-color: #D36F83; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 0.2s; } .ds-link:hover { color: #A84A5E; } .ds-link:focus-visible { outline: 2px solid #A84A5E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter",
+      "kind": "chip",
+      "refersTo": "text-link",
+      "description": "Plain text toggles; active gets the pink underline.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter\" aria-pressed=\"true\">All (8)</button><button class=\"ds-filter\" aria-pressed=\"false\">Portrait</button></div>",
+      "css": ".ds-filters { display: flex; gap: 24px; font-family: Inter, -apple-system, sans-serif; font-size: 1rem; } .ds-filter { background: none; border: 0; padding: 0; cursor: pointer; color: #5C574E; font: inherit; transition: color 0.2s; } .ds-filter:hover { color: #1B1A17; } .ds-filter[aria-pressed=\"true\"] { color: #1B1A17; text-decoration: underline; text-decoration-color: #D36F83; text-underline-offset: 4px; } .ds-filter:focus-visible { outline: 2px solid #A84A5E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Wordmark left, words right, outline action last. Floats white over the home photo.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-mark\">dari elan</span><nav><a href=\"#\" aria-current=\"page\">Commercial</a><a href=\"#\">Personal</a><a href=\"#\">About</a><a href=\"#\">Prints</a><a class=\"ds-nav-cta\" href=\"#\">Work with Elan</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 80px; padding: 0 32px; background: rgba(255,253,244,0.95); border-bottom: 1px solid #DDD6C6; font-family: Inter, -apple-system, sans-serif; font-size: 0.9375rem; color: #1B1A17; } .ds-nav-mark { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 1.75rem; } .ds-nav nav { display: flex; align-items: center; gap: 32px; } .ds-nav a { color: inherit; text-decoration: none; transition: color 0.2s; } .ds-nav a:hover { color: #A84A5E; } .ds-nav a[aria-current=\"page\"] { text-decoration: underline; text-decoration-color: #D36F83; } .ds-nav-cta { border: 1px solid #1B1A17; padding: 8px 16px; } .ds-nav .ds-nav-cta:hover { background: #1B1A17; color: #FFFDF4; }"
+    },
+    {
+      "name": "Wall Label over Photo",
+      "kind": "custom",
+      "refersTo": "nav-header-over-photo",
+      "description": "The Scrim Rule: white label text over a photograph on a gradient scrim with a soft text shadow.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-wall-scrim\"></div><ul class=\"ds-wall-index\"><li><b>Tisa Granicia</b>, Portrait, 2024</li><li><b>Between the Takes</b>, Film, 2023</li></ul></div>",
+      "css": ".ds-wall { position: relative; height: 280px; background: #6b6757; overflow: hidden; } .ds-wall-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.45) 50%, transparent); } .ds-wall-index { position: absolute; left: 32px; bottom: 32px; margin: 0; padding: 0; list-style: none; font-family: Inter, -apple-system, sans-serif; font-size: 1rem; line-height: 1.6; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,0.5); } .ds-wall-index b { font-weight: 500; }"
+    },
+    {
+      "name": "Viewer Caption",
+      "kind": "custom",
+      "refersTo": "story-panel",
+      "description": "Work viewer foot: Garamond title, muted meta, Story toggle, tabular counter.",
+      "html": "<div class=\"ds-caption\"><div><p class=\"ds-caption-title\">Lena Beigel</p><p class=\"ds-caption-meta\">Ceramics · Bali</p><button class=\"ds-caption-story\" aria-expanded=\"false\">Story +</button></div><p class=\"ds-caption-count\">3 / 12</p></div>",
+      "css": ".ds-caption { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 24px 32px; background: #FFFDF4; color: #1B1A17; font-family: Inter, -apple-system, sans-serif; font-size: 0.9375rem; } .ds-caption p { margin: 0; } .ds-caption-title { font-family: 'EB Garamond', Georgia, serif; font-size: 1.375rem; font-weight: 500; line-height: 1.2; } .ds-caption-meta, .ds-caption-count { color: #5C574E; } .ds-caption-count { font-variant-numeric: tabular-nums; } .ds-caption-story { margin-top: 4px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; } .ds-caption-story:hover { color: #A84A5E; } .ds-caption-story:focus-visible { outline: 2px solid #A84A5E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Story Panel",
+      "kind": "card",
+      "refersTo": "story-panel",
+      "description": "Elan's words in the viewer: paper, hairline border, 19px Garamond, ends in a way to write.",
+      "html": "<div class=\"ds-story\"><p>I met Lena on a slow afternoon in her studio, the clay still drying on the plinths.</p><a href=\"#\">Write to Elan about this work</a></div>",
+      "css": ".ds-story { max-width: 36rem; padding: 32px; background: #FFFDF4; border: 1px solid #DDD6C6; border-radius: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 1.1875rem; line-height: 1.6; color: #1B1A17; } .ds-story p { margin: 0 0 16px; } .ds-story a { display: inline-block; margin-top: 8px; font-family: Inter, -apple-system, sans-serif; font-size: 0.9375rem; color: inherit; text-decoration: underline; } .ds-story a:hover { color: #A84A5E; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Gallery",
+    "overview": "The site is a small exhibition Elan walks you through. The photograph fills the wall; everything else is a wall label set in plain words. Warm ivory paper, soft ink, hairline rules and square corners. Nostalgia Pink appears only where the brand stamps it: the lino brandmark, focus, selection, active underlines.\n\nPacing is slow on purpose. Photographs develop from soft to sharp once, the home wall crossfades every six seconds until the visitor starts reading the index, and the viewer shows one frame at a time. Navigation is words (\"Index\", \"Back\", \"Next\", \"Story +\", \"Menu\", \"Close\"), never glyph icons.\n\nReadability is a hard floor, not a style choice: Garamond body at 19px/1.6, Inter labels never under 14px, sentence case, regular or medium weight only, and any text over a photograph sits on a scrim with a soft text shadow.",
+    "keyCharacteristics": [
+      "Full-bleed photograph as the first viewport; words sit on the wall edges.",
+      "Two voices: Garamond for titles and Elan's words, Inter for wall labels and controls.",
+      "Flat paper: no shadows, no cards, no rounded corners; hairline `rule` borders divide.",
+      "Pink is a stamp, not a fill.",
+      "One shared ease (`cubic-bezier(0.16, 1, 0.3, 1)`), 700ms crossfades."
+    ],
+    "rules": [
+      { "name": "The Stamp Rule", "body": "Pink marks; it never fills. Underline decorations, the brandmark, selection and focus are its whole territory.", "section": "colors" },
+      { "name": "The Readable Wall Rule", "body": "Body never below 19px Garamond at 1.6. Labels never below 14px Inter, always sentence case, never tracked caps. Weights stay at 400 or 500; no light or thin cuts.", "section": "typography" },
+      { "name": "The Scrim Rule", "body": "Text over a photograph always gets a black gradient scrim (top 45%, bottom up to 80%, left 35% on home) plus the soft text shadow. No exceptions for \"bright enough\" photos.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set body text in Garamond at 19px/1.6 and labels in Inter at 14px or more, sentence case.",
+      "Do put every word over a photograph on a black gradient scrim plus `0 1px 14px rgba(0,0,0,0.5)` text shadow.",
+      "Do use words for controls (\"Index\", \"Back\", \"Next\", \"Close\", \"Story +\").",
+      "Do use `pink-deep` for hover text and focus; keep `pink` to underlines, selection and the brandmark.",
+      "Do use the gallery ease `cubic-bezier(0.16, 1, 0.3, 1)` and 700ms for image crossfades; respect reduced motion.",
+      "Do end every room with a plain way to write to Elan.",
+      "Do keep the wordmark and brandmark at 25px height or more, uncropped and unstretched; ink, pink or white only."
+    ],
+    "donts": [
+      "Don't round corners, add box shadows, or wrap work in cards.",
+      "Don't use tracked uppercase micro-labels, eyebrows or kickers.",
+      "Don't use light, thin or hairline font weights, or labels under 14px.",
+      "Don't set body text or small labels in Nostalgia Pink.",
+      "Don't use glyph icons where a word will do.",
+      "Don't recolor, stretch, crop, rotate or add effects to the wordmark or brandmark.",
+      "Don't invent clients, prices, testimonials or EXIF."
+    ]
+  }
+}

@@ -27,6 +27,12 @@ export const commercialProjectType = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'category',
+      title: 'Category',
+      description: 'Shown as the wall label and used by the filter on Personal work (e.g. Portrait, Documentary, Architecture).',
+      type: 'string',
+    }),
+    defineField({
       name: 'mainImage',
       title: 'Main Image',
       type: 'image',

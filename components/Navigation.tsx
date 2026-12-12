@@ -1,120 +1,113 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import BrandLogo from "@/components/BrandLogo";
 import Brandmark from "@/components/Brandmark";
+import { CONTACT_EMAIL } from "@/lib/works";
+
+const LINKS = [
+  { href: "/commercial", label: "Commercial" },
+  { href: "/personal-project", label: "Personal" },
+  { href: "/about", label: "About" },
+  { href: "/shop", label: "Prints" },
+];
 
 export default function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const home = pathname === "/";
+  // Home opens on a full-bleed photograph: the header floats over it in white (BIM background control)
+  // and settles onto paper once the visitor scrolls past it.
+  const overPhoto = home && !open && !pastHero;
 
-  const closeMenu = () => setMobileMenuOpen(false);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  useEffect(() => {
+    if (!home) return;
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight - 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FFFDF4]/90 backdrop-blur-md border-b-[0.5px] border-neutral-300/80 transition-colors">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
-        {/* Brand Primary Wordmark strictly adhering to Brand Guideline (min height 25px) */}
-        <Link 
-          href="/" 
-          onClick={closeMenu}
-          className="flex items-center group py-1"
-          aria-label="dari elan homepage"
-        >
-          <BrandLogo className="h-7 md:h-8 w-auto text-[#111111] group-hover:opacity-75 transition-opacity" />
+    <header
+      className={`label z-50 w-full border-b text-[0.9375rem] transition-colors duration-500 ${
+        home ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } ${overPhoto ? "border-transparent text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]" : "border-rule bg-paper/95 text-ink backdrop-blur-sm"}`}
+    >
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 md:h-20 md:px-8">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="dari elan, home" className="relative z-10 transition-opacity hover:opacity-70">
+          <BrandLogo className="h-7 w-auto md:h-8" />
         </Link>
 
-        {/* Desktop Navigation Links in font-suisse */}
-        <nav className="hidden md:flex items-center space-x-10">
-          <Link 
-            href="/commercial" 
-            className="font-suisse text-[11px] uppercase tracking-[0.2em] text-[#111111] hover:text-neutral-500 transition-colors"
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {LINKS.map(({ href, label }) => {
+            const active = pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`transition-colors ${active ? "underline decoration-pink" : ""} ${
+                  overPhoto ? "hover:text-white/70" : "hover:text-pink-deep"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className={`border px-4 py-2 transition-colors ${
+              overPhoto ? "border-white/70 hover:bg-white hover:text-ink" : "border-ink hover:bg-ink hover:text-paper"
+            }`}
           >
-            Commercial
-          </Link>
-          <Link 
-            href="/personal-project" 
-            className="font-suisse text-[11px] uppercase tracking-[0.2em] text-[#111111] hover:text-neutral-500 transition-colors"
-          >
-            Personal Projects
-          </Link>
-          <Link 
-            href="/about" 
-            className="font-suisse text-[11px] uppercase tracking-[0.2em] text-[#111111] hover:text-neutral-500 transition-colors"
-          >
-            About
-          </Link>
-          <Link 
-            href="/shop" 
-            className="font-suisse text-[11px] uppercase tracking-[0.2em] text-[#111111] hover:text-neutral-500 transition-colors"
-          >
-            Archive & Shop
-          </Link>
+            Work with Elan
+          </a>
         </nav>
 
-        {/* Mobile Hamburger Button */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden font-suisse text-[11px] uppercase tracking-[0.2em] px-3 py-1.5 border-[0.5px] border-neutral-300 text-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
-          aria-label="Toggle Menu"
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="relative z-10 cursor-pointer py-2 md:hidden"
         >
-          {mobileMenuOpen ? "CLOSE [✕]" : "MENU [≡]"}
+          {open ? "Close" : "Menu"}
         </button>
       </div>
 
-      {/* Mobile Drawer Dropdown */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden overflow-hidden border-b-[0.5px] border-neutral-300/80 bg-[#FFFDF4]"
-          >
-            <div className="px-6 py-6 flex flex-col space-y-5 font-suisse text-xs uppercase tracking-[0.2em]">
-              <Link 
-                href="/commercial" 
-                onClick={closeMenu}
-                className="py-2 border-b-[0.5px] border-neutral-200 text-[#111111] hover:text-neutral-500 transition-colors flex justify-between items-center"
+      {open && (
+        <div id="mobile-menu" className="fixed inset-0 flex flex-col bg-paper px-5 pb-8 pt-24 text-ink md:hidden">
+          <nav aria-label="Main" className="flex flex-col">
+            {LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="border-b border-rule py-4 font-serif text-[2rem] leading-tight hover:text-pink-deep"
               >
-                <span>Commercial</span>
-                <span className="text-neutral-400">01</span>
+                {label}
               </Link>
-              <Link 
-                href="/personal-project" 
-                onClick={closeMenu}
-                className="py-2 border-b-[0.5px] border-neutral-200 text-[#111111] hover:text-neutral-500 transition-colors flex justify-between items-center"
-              >
-                <span>Personal Projects</span>
-                <span className="text-neutral-400">02</span>
-              </Link>
-              <Link 
-                href="/about" 
-                onClick={closeMenu}
-                className="py-2 border-b-[0.5px] border-neutral-200 text-[#111111] hover:text-neutral-500 transition-colors flex justify-between items-center"
-              >
-                <span>About</span>
-                <span className="text-neutral-400">03</span>
-              </Link>
-              <Link 
-                href="/shop" 
-                onClick={closeMenu}
-                className="py-2 text-[#111111] hover:text-neutral-500 transition-colors flex justify-between items-center"
-              >
-                <span>Archive & Shop</span>
-                <span className="text-neutral-400">04</span>
-              </Link>
-              <div className="pt-4 border-t-[0.5px] border-neutral-200/80 flex items-center justify-between">
-                <span className="text-[10px] text-neutral-400 normal-case font-times italic">
-                  “to be the link between humans and memories.”
-                </span>
-                <Brandmark className="h-6 w-auto text-[#D36F83] opacity-80" />
-              </div>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            ))}
+          </nav>
+          <a href={`mailto:${CONTACT_EMAIL}`} onClick={() => setOpen(false)} className="mt-8 self-start border border-ink px-5 py-3 text-base">
+            Work with Elan
+          </a>
+          <div className="mt-auto flex items-end justify-between">
+            <p className="max-w-[16rem] font-serif text-lg italic text-muted">
+              to be the link between humans and memories.
+            </p>
+            <Brandmark className="h-10 w-auto text-pink" />
+          </div>
+        </div>
+      )}
     </header>
   );
 }

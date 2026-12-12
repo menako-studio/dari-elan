@@ -8,8 +8,8 @@ const imageBuilder = createImageUrlBuilder({
   dataset: dataset || '',
 })
 
-export const urlForImage = (source: Image | any) => {
+export const urlForImage = (source: unknown) => {
   if (!source) return null
-  return imageBuilder?.image(source).auto('format').fit('max')
+  return imageBuilder?.image(source as Image).auto('format').fit('max')
 }
 

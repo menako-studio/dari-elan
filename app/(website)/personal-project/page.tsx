@@ -1,25 +1,16 @@
-import { client } from "@/sanity/lib/client";
-import { getPersonalProjectsQuery } from "@/sanity/lib/queries";
-import PersonalProjectClient from "./PersonalProjectClient";
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { MOCK_PERSONAL_PROJECTS } from "@/lib/mockData";
+import { getWorks } from "@/lib/works";
+import PersonalProjectClient from "./PersonalProjectClient";
 
-export const revalidate = 60; // revalidate this page every 60 seconds
+export const revalidate = 60;
+export const metadata: Metadata = { title: "Personal work" };
 
 export default async function PersonalProjectPage() {
-  let projects = [];
-  try {
-    projects = await client.fetch(getPersonalProjectsQuery);
-  } catch (err) {
-    console.error("Failed to fetch personal projects from Sanity, using fallback mock data", err);
-  }
-
-  const displayProjects = projects && projects.length > 0 ? projects : MOCK_PERSONAL_PROJECTS;
-
+  const works = await getWorks("personal");
   return (
-    <Suspense fallback={<div className="w-full min-h-screen bg-[#FFFDF4]" />}>
-      <PersonalProjectClient projects={displayProjects} />
+    <Suspense>
+      <PersonalProjectClient works={works} />
     </Suspense>
   );
 }
-
