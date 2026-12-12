@@ -33,6 +33,7 @@ export default function CommercialClient({ works }: { works: Work[] }) {
               >
                 <Photo
                   src={w.cover}
+                  blurDataURL={w.blur}
                   alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 66vw"

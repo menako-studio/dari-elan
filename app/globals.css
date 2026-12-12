@@ -86,6 +86,10 @@
   opacity: 1;
   filter: blur(0);
 }
+/* A blurred preview is already on the wall: keep it visible, only sharpen */
+.develop[data-preview="true"] {
+  opacity: 1;
+}
 
 /* First-visit curtain: CSS-only so it never waits for hydration */
 .intro-curtain {

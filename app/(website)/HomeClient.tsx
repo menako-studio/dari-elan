@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Photo from "@/components/Photo";
+import { LOCAL_BLUR } from "@/lib/blur";
 import { labelOf, ROOM_PATH, type Work } from "@/lib/works";
 
 const CYCLE_MS = 6000;
@@ -40,6 +41,8 @@ export default function HomeClient({ works }: { works: Work[] }) {
             fill
             priority={i === 0}
             sizes="100vw"
+            placeholder={w.blur ? "blur" : "empty"}
+            blurDataURL={w.blur}
             className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
             }`}
@@ -121,6 +124,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
           <div className="relative aspect-[3/2] overflow-hidden bg-paper-deep">
             <Photo
               src="/images/Lena-Beigel.jpg"
+              blurDataURL={LOCAL_BLUR["/images/Lena-Beigel.jpg"]}
               alt="Lena Beigel seated beside her terracotta ceramics on white plinths"
               fill
               sizes="(max-width: 768px) 100vw, 58vw"

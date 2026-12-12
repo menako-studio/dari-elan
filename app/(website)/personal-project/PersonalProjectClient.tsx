@@ -80,6 +80,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
                   <span className="relative block aspect-[3/2] overflow-hidden bg-paper-deep">
                     <Photo
                       src={w.cover}
+                      blurDataURL={w.blur}
                       alt=""
                       fill
                       sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"

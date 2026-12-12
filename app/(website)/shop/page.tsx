@@ -23,6 +23,8 @@ export default async function ShopPage() {
             <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
               <Photo
                 src={p.image}
+                blurDataURL={p.blur}
+                style={{ objectFit: "contain", backgroundOrigin: "content-box" }} // keep the blur preview inside the mat
                 alt={p.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"

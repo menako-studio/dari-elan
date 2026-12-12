@@ -116,6 +116,9 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       fill
                       sizes="(max-width: 768px) 100vw, 86vw"
                       priority
+                      placeholder={frame === 0 && work.blur ? "blur" : "empty"}
+                      blurDataURL={frame === 0 ? work.blur : undefined}
+                      style={{ objectFit: "contain" }} // also sizes the blur preview to the photo
                       className="object-contain"
                     />
                   </motion.div>

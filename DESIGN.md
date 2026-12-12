@@ -195,7 +195,7 @@ Full-bleed photos stacked; only the active one shows. Crossfade 700ms on the gal
 Single-frame dialog on paper. Words for every control: "Index" (close), "Back", "Next"; disabled controls fade to `muted` at 50%. Click left/right halves, swipe (>50px horizontal), or arrow keys. Next runs through a series' frames and into the next series. Caption bottom-left: Garamond 22px title, muted kind/client line, "Story +" / "Story –" toggle. Counter `n / total` bottom-right in tabular numbers. Story opens as a paper panel with a hairline border, 19px Garamond, ending in a "Write to Elan about this work" link.
 
 ### Photo
-Every content photo uses the develop effect: from opacity 0 and 10px blur to sharp over 1.1s, once. Sits on a `paper-deep` mat while loading.
+Every content photo uses the develop effect: from 10px blur to sharp over 1.1s, once. When a tiny blurred preview exists (`blurDataURL`: Sanity LQIP, or `lib/blur.ts` for local photos) the preview shows at once and only sharpens; without one the photo also fades in from opacity 0. Sits on a `paper-deep` mat while loading. Contained photos pass `style={{ objectFit: "contain" }}` so the preview matches the photo's bounds.
 
 ### Sound Control
 Personal room only, bottom-right, paper 95% with a rule border. "Sound off" / "Sound on" words, track name in muted, "Next". Silent until asked.

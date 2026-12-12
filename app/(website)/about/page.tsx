@@ -3,6 +3,7 @@ import Image from "next/image";
 import BrandLogo from "@/components/BrandLogo";
 import Brandmark from "@/components/Brandmark";
 import Photo from "@/components/Photo";
+import { LOCAL_BLUR } from "@/lib/blur";
 import { CONTACT_EMAIL } from "@/lib/works";
 
 export const metadata: Metadata = { title: "About" };
@@ -32,7 +33,16 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative h-[70svh] min-h-[420px] w-full overflow-hidden bg-ink">
-        <Image src="/images/slowly.jpg" alt="Light moving across dark water" fill priority sizes="100vw" className="object-cover" />
+        <Image
+          src="/images/slowly.jpg"
+          alt="Light moving across dark water"
+          fill
+          priority
+          sizes="100vw"
+          placeholder="blur"
+          blurDataURL={LOCAL_BLUR["/images/slowly.jpg"]}
+          className="object-cover"
+        />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
         {/* BIM placement B: wordmark lower-left of the photograph */}
         <BrandLogo className="absolute bottom-8 left-5 h-10 w-auto text-white md:bottom-12 md:left-8 md:h-14" />
