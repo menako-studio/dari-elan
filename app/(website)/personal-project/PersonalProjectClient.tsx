@@ -2,16 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Photo from "@/components/Photo";
 import WorkViewer from "@/components/WorkViewer";
 import { labelOf, type Work } from "@/lib/works";
-import { useWorkParam } from "@/lib/useWorkParam";
+import { setSearch, useSearch, useWorkParam } from "@/lib/useWorkParam";
 
 export default function PersonalProjectClient({ works }: { works: Work[] }) {
-  const params = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
+  const params = useSearch();
   const category = params.get("category");
   const view = params.get("view") === "list" ? "list" : "grid";
   const [preview, setPreview] = useState<Work | null>(null);
@@ -28,12 +25,11 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
   const { index, open, close } = useWorkParam(shown);
 
   const setParam = (key: string, value: string | null) => {
-    const next = new URLSearchParams(params.toString());
+    const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("work");
-    const qs = next.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    setSearch(next);
   };
 
   const chip = (active: boolean) =>

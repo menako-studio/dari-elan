@@ -36,7 +36,7 @@ export default function CommercialClient({ works }: { works: Work[] }) {
                   blurDataURL={w.blur}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, 66vw"
+                  sizes="(max-width: 768px) calc(100vw - 40px), 66vw"
                   priority={i === 0}
                   className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                 />

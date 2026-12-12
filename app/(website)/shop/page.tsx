@@ -35,7 +35,7 @@ export default async function ShopPage() {
                     blurDataURL={p.blur}
                     alt={p.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) calc(100vw - 80px), 33vw"
                     className={p.ratio ? "object-cover" : "object-contain"}
                   />
                 </div>

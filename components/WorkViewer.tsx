@@ -114,7 +114,7 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       src={src}
                       alt={`${work.title}, frame ${frame + 1} of ${total}`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 86vw"
+                      sizes="(max-width: 768px) calc(100vw - 40px), 86vw"
                       priority
                       placeholder={frame === 0 && work.blur ? "blur" : "empty"}
                       blurDataURL={frame === 0 ? work.blur : undefined}
