@@ -54,7 +54,7 @@ export default function AmbientAudioPlayer() {
   if (!inRoom) return null;
 
   return (
-    <div className="label fixed bottom-5 right-5 z-40 flex items-center gap-4 border border-rule bg-paper/95 px-4 py-2.5 text-[0.9375rem] backdrop-blur-sm">
+    <div className="label fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 flex items-center gap-4 border border-rule bg-paper/95 px-4 py-2.5 text-[0.9375rem] backdrop-blur-sm">
       <button type="button" onClick={toggle} aria-pressed={playing} className="cursor-pointer hover:text-pink-deep">
         {playing ? "Sound on" : "Sound off"}
       </button>

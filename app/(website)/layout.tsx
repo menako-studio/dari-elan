@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Inter, EB_Garamond } from "next/font/google";
 import Navigation from "@/components/Navigation";
@@ -19,6 +19,10 @@ const garamond = EB_Garamond({
 
 const description =
   "dari elan: photographs by Elan Budikusumah, Bali. To be the link between humans and memories.";
+
+// Draw under Android's gesture bar and the iPhone home indicator, so the bar shows the page instead of a
+// strip of the root background; bottom-edge content pads itself with env(safe-area-inset-bottom)
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   title: { default: "dari elan · Elan Budikusumah, photographer", template: "%s · dari elan" },
@@ -114,7 +118,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </ul>
             </nav>
           </div>
-          <div className="label mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 border-t border-rule px-5 py-6 text-muted md:px-8">
+          <div className="label mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 border-t border-rule px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-muted md:px-8">
             <div className="flex items-center gap-4">
               <BrandLogo className="h-[25px] w-auto text-ink" />
               <span>© {new Date().getFullYear()} Elan Budikusumah</span>

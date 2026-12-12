@@ -113,7 +113,7 @@ export default function Navigation() {
         <div
           ref={sheetRef}
           id="mobile-menu"
-          className="fixed inset-0 z-[45] flex flex-col bg-paper px-5 pb-8 pt-24 text-ink md:hidden"
+          className="fixed inset-0 z-[45] flex flex-col bg-paper px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-ink md:hidden"
         >
           <nav aria-label="Main" className="flex flex-col">
             {LINKS.map(({ href, label }) => {
