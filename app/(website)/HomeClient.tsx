@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Photo from "@/components/Photo";
+import { LOCAL_BLUR } from "@/lib/blur";
 import { labelOf, ROOM_PATH, type Work } from "@/lib/works";
 
 const CYCLE_MS = 6000;
@@ -40,6 +41,8 @@ export default function HomeClient({ works }: { works: Work[] }) {
             fill
             priority={i === 0}
             sizes="100vw"
+            placeholder={w.blur ? "blur" : "empty"}
+            blurDataURL={w.blur}
             className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
             }`}
@@ -50,7 +53,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-black/80 via-black/55 to-transparent md:h-[75%] md:via-black/45" />
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-black/35 to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1600px] [text-shadow:0_1px_14px_rgba(0,0,0,0.5)] flex-col gap-10 px-5 pb-8 md:flex-row md:items-end md:justify-between md:px-8 md:pb-10">
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1600px] [text-shadow:0_1px_14px_rgba(0,0,0,0.5)] flex-col gap-10 px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] md:flex-row md:items-end md:justify-between md:px-8 md:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
           <nav
             aria-label="Index of works"
             onMouseEnter={() => setPaused(true)}
@@ -121,6 +124,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
           <div className="relative aspect-[3/2] overflow-hidden bg-paper-deep">
             <Photo
               src="/images/Lena-Beigel.jpg"
+              blurDataURL={LOCAL_BLUR["/images/Lena-Beigel.jpg"]}
               alt="Lena Beigel seated beside her terracotta ceramics on white plinths"
               fill
               sizes="(max-width: 768px) 100vw, 58vw"

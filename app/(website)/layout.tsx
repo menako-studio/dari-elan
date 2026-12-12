@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Inter, EB_Garamond } from "next/font/google";
 import Navigation from "@/components/Navigation";
@@ -20,6 +20,10 @@ const garamond = EB_Garamond({
 const description =
   "dari elan: photographs by Elan Budikusumah, Bali. To be the link between humans and memories.";
 
+// Draw under Android's gesture bar and the iPhone home indicator, so the bar shows the page instead of a
+// strip of the root background; bottom-edge content pads itself with env(safe-area-inset-bottom)
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export const metadata: Metadata = {
   title: { default: "dari elan · Elan Budikusumah, photographer", template: "%s · dari elan" },
   description,
@@ -39,6 +43,8 @@ export const metadata: Metadata = {
 
 // Show the brandmark curtain once per visit; set before paint so it never flashes.
 const introScript = `try{if(sessionStorage.getItem('de-intro'))document.documentElement.classList.add('intro-seen');sessionStorage.setItem('de-intro','1')}catch(e){}`;
+// Marks a .develop photo as arrived the moment it loads, so it never waits for React to hydrate
+const developScript = `document.addEventListener('load',function(e){var t=e.target;if(t.classList&&t.classList.contains('develop'))t.setAttribute('data-loaded','true')},true);`;
 
 const ELSEWHERE = [
   { href: "https://www.instagram.com/elanbudikusumah", label: "Instagram" },
@@ -50,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${garamond.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript + developScript }} />
         <noscript>
           <style>{`.develop{opacity:1;filter:none}.intro-curtain{display:none}`}</style>
         </noscript>
@@ -112,7 +118,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </ul>
             </nav>
           </div>
-          <div className="label mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 border-t border-rule px-5 py-6 text-muted md:px-8">
+          <div className="label mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 border-t border-rule px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-muted md:px-8">
             <div className="flex items-center gap-4">
               <BrandLogo className="h-[25px] w-auto text-ink" />
               <span>© {new Date().getFullYear()} Elan Budikusumah</span>

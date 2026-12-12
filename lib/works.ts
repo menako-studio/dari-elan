@@ -20,6 +20,8 @@ export interface Work {
   year?: string;
   story?: string;
   cover: string;
+  /** Tiny blurred preview of the cover, shown while it loads. */
+  blur?: string;
   images: string[];
 }
 
@@ -27,6 +29,9 @@ export interface Print {
   id: string;
   title: string;
   image: string;
+  blur?: string;
+  /** Width / height of the photograph, so its mat can fit it exactly. */
+  ratio?: number;
   description?: string;
   price?: string;
   link?: string;
@@ -53,6 +58,7 @@ interface SanityProject {
   date?: string;
   description?: string;
   mainImage?: unknown;
+  lqip?: string;
   gallery?: unknown[];
 }
 
@@ -70,6 +76,7 @@ function toWork(p: SanityProject, room: Room): Work | null {
     year: p.date ? p.date.slice(0, 4) : undefined,
     story: p.description || undefined,
     cover,
+    blur: p.lqip || undefined,
     images: [cover, ...gallery.filter((g) => g !== cover)],
   };
 }
@@ -99,13 +106,15 @@ interface SanityProduct {
   price?: string;
   link?: string;
   mainImage?: unknown;
+  lqip?: string;
+  ratio?: number;
 }
 
 export const getPrints = () =>
   fetchOr<Print>(getProductsQuery, MOCK_PRINTS, (p: SanityProduct) => {
     const image = src(p.mainImage, 1600);
     return image
-      ? { id: p._id, title: p.title, image, description: p.description, price: p.price, link: p.link }
+      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, description: p.description, price: p.price, link: p.link }
       : null;
   });
 

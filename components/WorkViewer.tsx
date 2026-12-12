@@ -70,7 +70,7 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
           className="fixed inset-0 z-[70] bg-paper text-ink outline-none"
         >
           {work && (
-            <div className="label grid h-[100svh] grid-rows-[auto_1fr_auto] gap-4 px-5 py-4 text-[0.9375rem] md:px-8 md:py-6">
+            <div className="label grid h-[100svh] grid-rows-[auto_1fr_auto] gap-4 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[0.9375rem] md:px-8 md:pt-6 md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
               <div className="flex items-baseline justify-between">
                 <Dialog.Close className="cursor-pointer hover:text-pink-deep">Index</Dialog.Close>
                 <nav aria-label="Frames" className="flex gap-5">
@@ -114,8 +114,11 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       src={src}
                       alt={`${work.title}, frame ${frame + 1} of ${total}`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 86vw"
+                      sizes="(max-width: 768px) calc(100vw - 40px), 86vw"
                       priority
+                      placeholder={frame === 0 && work.blur ? "blur" : "empty"}
+                      blurDataURL={frame === 0 ? work.blur : undefined}
+                      style={{ objectFit: "contain" }} // also sizes the blur preview to the photo
                       className="object-contain"
                     />
                   </motion.div>

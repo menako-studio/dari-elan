@@ -1,21 +1,21 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState } from "react";
 
-/** next/image that "develops" from soft to sharp once it has loaded. */
-export default function Photo({ className = "", alt, onLoad, ...props }: ImageProps) {
-  const [loaded, setLoaded] = useState(false);
+/**
+ * next/image that "develops" from soft to sharp once it has loaded.
+ * With a blurDataURL the tiny preview shows at once and only sharpens; without one it fades in.
+ * The layout's inline script sets data-loaded, so this works before hydration too.
+ */
+export default function Photo({ className = "", alt, blurDataURL, ...props }: ImageProps) {
   return (
     <Image
       {...props}
       alt={alt}
-      data-loaded={loaded}
+      blurDataURL={blurDataURL}
+      placeholder={blurDataURL ? "blur" : "empty"}
+      data-preview={!!blurDataURL}
       className={`develop ${className}`}
-      onLoad={(e) => {
-        setLoaded(true);
-        onLoad?.(e);
-      }}
     />
   );
 }

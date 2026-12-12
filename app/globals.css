@@ -66,28 +66,40 @@
   }
 }
 
-/* Wall-label voice: Inter, sentence case, never smaller than 14px */
-.label {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  letter-spacing: 0.005em;
+/* Wall-label voice: Inter, sentence case, never smaller than 14px.
+   In a layer so text-* utilities can raise the size (unlayered CSS would beat them). */
+@layer components {
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+  }
 }
 
-/* Photographs develop like a print: from paper-soft to sharp, once */
+/* Photographs develop like a print: from paper-soft to sharp, once.
+   data-loaded is set by the layout's inline script as soon as the image arrives. */
 .develop {
   opacity: 0;
-  filter: blur(10px);
-  transition:
-    opacity 1.1s var(--ease-gallery),
-    filter 1.1s var(--ease-gallery);
+  transition: opacity 1.1s var(--ease-gallery);
 }
 .develop[data-loaded="true"] {
   opacity: 1;
-  filter: blur(0);
+  animation: develop 1.1s var(--ease-gallery);
+}
+/* A blurred preview is already on the wall with clean edges: show it, sharpen only on arrival */
+.develop[data-preview="true"] {
+  opacity: 1;
+}
+@keyframes develop {
+  from {
+    filter: blur(10px);
+  }
 }
 
-/* First-visit curtain: CSS-only so it never waits for hydration */
+/* First-visit curtain: CSS-only so it never waits for hydration.
+   Mark and tagline leave before the paper does, so they never sit over the page's own text.
+   0-0.7s mark in, hold, 0.95-1.25s mark out, 1.2-2s paper lifts (same 2s total as before). */
 .intro-curtain {
   position: fixed;
   inset: 0;
@@ -96,10 +108,12 @@
   place-items: center;
   background: var(--color-paper);
   pointer-events: none;
-  animation: curtain-lift 0.9s var(--ease-gallery) 1.1s forwards;
+  animation: curtain-lift 0.8s var(--ease-gallery) 1.2s forwards;
 }
 .intro-curtain > div {
-  animation: curtain-mark 1s var(--ease-gallery) both;
+  animation:
+    curtain-mark 0.7s var(--ease-gallery) both,
+    curtain-mark-out 0.3s ease-in 0.95s forwards;
 }
 html.intro-seen .intro-curtain {
   display: none;
@@ -109,6 +123,11 @@ html.intro-seen .intro-curtain {
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+@keyframes curtain-mark-out {
+  to {
+    opacity: 0;
   }
 }
 @keyframes curtain-mark {
@@ -126,6 +145,7 @@ html.intro-seen .intro-curtain {
     opacity: 1;
     filter: none;
     transition: none;
+    animation: none;
   }
   *,
   *::before,

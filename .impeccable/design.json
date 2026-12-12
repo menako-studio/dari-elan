@@ -34,10 +34,10 @@
     "motion": [
       { "name": "ease-gallery", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one easing for every transition." },
       { "name": "crossfade", "value": "700ms", "purpose": "Home wall and viewer frame crossfades; wall also settles scale 1.03 to 1." },
-      { "name": "develop", "value": "1100ms opacity + blur(10px to 0)", "purpose": "Photographs develop once on load." },
+      { "name": "develop", "value": "1100ms blur(10px to 0); opacity 0 to 1 only when no blur preview", "purpose": "Photographs develop once on load, from their LQIP preview when one exists." },
       { "name": "story", "value": "500ms opacity + 12px rise", "purpose": "Story panel open/close in the viewer." },
       { "name": "wall-cycle", "value": "6000ms", "purpose": "Home wall auto-advance; pauses on index hover/focus, off under reduced motion." },
-      { "name": "curtain", "value": "1000ms mark in, lift 900ms after 1100ms", "purpose": "First-visit brandmark curtain, once per session." },
+      { "name": "curtain", "value": "700ms mark in, 300ms mark out after 950ms, lift 800ms after 1200ms", "purpose": "First-visit brandmark curtain, once per session." },
       { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse; curtain and develop removed." }
     ],
     "breakpoints": [

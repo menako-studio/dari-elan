@@ -155,7 +155,7 @@ A 1600px max container with 20px gutters (32px from `md`). Rooms use a 12-column
 - **Home:** first section is 100svh (min 560px) full-bleed; index bottom-left, tagline and location bottom-right.
 - **Commercial:** alternating 8/4 rows, image side flips on odd rows; images 3:2.
 - **Personal:** 2/3/4-column grid (mobile/md/xl) of 3:2 covers with labels beneath, or a list view with a floating 288px preview print on `lg`.
-- **Prints:** 3-column grid of 4:5 mats, photo contained with 24-40px mat padding.
+- **Prints:** 3-column grid. Each print sits in a passe-partout sized to the photograph (the same 20px / 32px border on all four sides, using its aspect ratio from Sanity), and every print hangs on a shared bottom line inside a 4:5 wall space on desktop.
 - **Viewer:** full viewport, three rows: controls top, photo `object-contain` middle, caption bottom-left and counter bottom-right.
 
 ## Elevation & Depth
@@ -170,7 +170,7 @@ Flat. There are no box shadows anywhere; depth comes from photographs and hairli
 
 ## Shapes
 
-Square corners everywhere, enforced globally (`border-radius: 0 !important`) per the brand manual. Borders are 1px `rule` dividers or 1px `ink` outlines on buttons. Photographs are clipped to fixed aspect boxes (3:2 works, 4:5 prints, 1:1 portrait).
+Square corners everywhere, enforced globally (`border-radius: 0 !important`) per the brand manual. Borders are 1px `rule` dividers or 1px `ink` outlines on buttons. Photographs are clipped to fixed aspect boxes (3:2 works, 1:1 portrait); prints are never cropped, their mat follows the photograph.
 
 ## Components
 
@@ -195,13 +195,13 @@ Full-bleed photos stacked; only the active one shows. Crossfade 700ms on the gal
 Single-frame dialog on paper. Words for every control: "Index" (close), "Back", "Next"; disabled controls fade to `muted` at 50%. Click left/right halves, swipe (>50px horizontal), or arrow keys. Next runs through a series' frames and into the next series. Caption bottom-left: Garamond 22px title, muted kind/client line, "Story +" / "Story –" toggle. Counter `n / total` bottom-right in tabular numbers. Story opens as a paper panel with a hairline border, 19px Garamond, ending in a "Write to Elan about this work" link.
 
 ### Photo
-Every content photo uses the develop effect: from opacity 0 and 10px blur to sharp over 1.1s, once. Sits on a `paper-deep` mat while loading.
+Every content photo uses the develop effect: from 10px blur to sharp over 1.1s, once. When a tiny blurred preview exists (`blurDataURL`: Sanity LQIP, or `lib/blur.ts` for local photos) the preview shows at once with clean edges and the photo sharpens from it on arrival; without one the photo also fades in from opacity 0. An inline script in the layout marks each photo as arrived on its `load` event, so the develop never waits for hydration. Sits on a `paper-deep` mat while loading. Contained photos pass `style={{ objectFit: "contain" }}` so the preview matches the photo's bounds.
 
 ### Sound Control
 Personal room only, bottom-right, paper 95% with a rule border. "Sound off" / "Sound on" words, track name in muted, "Next". Silent until asked.
 
 ### Intro Curtain
-First visit per session: paper curtain with the pink brandmark and italic tagline, lifts after 1.1s over 0.9s. CSS-only, skipped under reduced motion and without JS.
+First visit per session: paper curtain with the pink brandmark and italic tagline. The mark fades in over 0.7s and out at 0.95-1.25s, before the paper lifts at 1.2s over 0.8s, so the tagline never overlaps the page's text. CSS-only, skipped under reduced motion and without JS.
 
 ## Do's and Don'ts
 
