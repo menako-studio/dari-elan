@@ -30,6 +30,8 @@ export interface Print {
   title: string;
   image: string;
   blur?: string;
+  /** Width / height of the photograph, so its mat can fit it exactly. */
+  ratio?: number;
   description?: string;
   price?: string;
   link?: string;
@@ -105,13 +107,14 @@ interface SanityProduct {
   link?: string;
   mainImage?: unknown;
   lqip?: string;
+  ratio?: number;
 }
 
 export const getPrints = () =>
   fetchOr<Print>(getProductsQuery, MOCK_PRINTS, (p: SanityProduct) => {
     const image = src(p.mainImage, 1600);
     return image
-      ? { id: p._id, title: p.title, image, blur: p.lqip, description: p.description, price: p.price, link: p.link }
+      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, description: p.description, price: p.price, link: p.link }
       : null;
   });
 

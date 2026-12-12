@@ -39,6 +39,7 @@ export const getProductsQuery = groq`
     "slug": slug.current,
     mainImage,
     "lqip": mainImage.asset->metadata.lqip,
+    "ratio": mainImage.asset->metadata.dimensions.aspectRatio,
     gallery,
     description,
     details,

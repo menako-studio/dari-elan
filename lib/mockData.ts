@@ -100,20 +100,20 @@ export const MOCK_PRINTS: Print[] = [
     title: "Between the Takes",
     image: "/images/Between-the-Takes.jpg",
     blur: LOCAL_BLUR["/images/Between-the-Takes.jpg"],
-    description: "Archival print. Sizes and paper on request.",
+    ratio: 3 / 2,
   },
   {
     id: "mock-print-lena-beigel",
     title: "Lena Beigel",
     image: "/images/Lena-Beigel-2.jpg",
     blur: LOCAL_BLUR["/images/Lena-Beigel-2.jpg"],
-    description: "Archival print. Sizes and paper on request.",
+    ratio: 2 / 3,
   },
   {
     id: "mock-print-just-play",
     title: "Just Play",
     image: "/images/Just-Play.jpg",
     blur: LOCAL_BLUR["/images/Just-Play.jpg"],
-    description: "Archival print. Sizes and paper on request.",
+    ratio: 3 / 2,
   },
 ];

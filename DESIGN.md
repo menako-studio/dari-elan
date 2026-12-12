@@ -155,7 +155,7 @@ A 1600px max container with 20px gutters (32px from `md`). Rooms use a 12-column
 - **Home:** first section is 100svh (min 560px) full-bleed; index bottom-left, tagline and location bottom-right.
 - **Commercial:** alternating 8/4 rows, image side flips on odd rows; images 3:2.
 - **Personal:** 2/3/4-column grid (mobile/md/xl) of 3:2 covers with labels beneath, or a list view with a floating 288px preview print on `lg`.
-- **Prints:** 3-column grid of 4:5 mats, photo contained with 24-40px mat padding.
+- **Prints:** 3-column grid. Each print sits in a passe-partout sized to the photograph (the same 20px / 32px border on all four sides, using its aspect ratio from Sanity), and every print hangs on a shared bottom line inside a 4:5 wall space on desktop.
 - **Viewer:** full viewport, three rows: controls top, photo `object-contain` middle, caption bottom-left and counter bottom-right.
 
 ## Elevation & Depth
@@ -170,7 +170,7 @@ Flat. There are no box shadows anywhere; depth comes from photographs and hairli
 
 ## Shapes
 
-Square corners everywhere, enforced globally (`border-radius: 0 !important`) per the brand manual. Borders are 1px `rule` dividers or 1px `ink` outlines on buttons. Photographs are clipped to fixed aspect boxes (3:2 works, 4:5 prints, 1:1 portrait).
+Square corners everywhere, enforced globally (`border-radius: 0 !important`) per the brand manual. Borders are 1px `rule` dividers or 1px `ink` outlines on buttons. Photographs are clipped to fixed aspect boxes (3:2 works, 1:1 portrait); prints are never cropped, their mat follows the photograph.
 
 ## Components
 
