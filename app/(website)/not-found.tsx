@@ -2,29 +2,13 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="w-full min-h-[75vh] bg-[#FFFDF4] flex flex-col items-center justify-center px-6 py-24 text-center text-[#111111]">
-      <div className="max-w-md mx-auto space-y-6">
-        <span className="font-suisse text-xs uppercase tracking-[0.3em] text-neutral-400">
-          404 — EXIF NOT FOUND
-        </span>
-
-        <h1 className="font-times text-4xl sm:text-5xl italic font-normal tracking-tight">
-          Lost in the Frame
-        </h1>
-
-        <p className="font-times text-sm sm:text-base text-neutral-600 leading-relaxed italic">
-          The page or exhibition you are looking for has been moved, archived, or does not exist in this roll.
-        </p>
-
-        <div className="pt-4">
-          <Link
-            href="/"
-            className="inline-block px-6 py-3 border-[0.5px] border-neutral-400 text-xs font-suisse uppercase tracking-[0.2em] hover:bg-[#111111] hover:text-[#FFFDF4] transition-colors"
-          >
-            ← Explore Photobook Archive
-          </Link>
-        </div>
-      </div>
+    <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center px-5 py-24">
+      <p className="label text-base text-muted">404</p>
+      <h1 className="mt-3 font-serif text-[2.75rem] leading-tight">This room is empty.</h1>
+      <p className="mt-4 text-muted">The page you were looking for has moved or never hung on these walls.</p>
+      <Link href="/" className="label mt-8 self-start border border-ink px-5 py-2.5 text-base hover:bg-ink hover:text-paper">
+        Back to the entrance
+      </Link>
     </div>
   );
 }

@@ -6,11 +6,10 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
 
-    // Extract custom parameters or set defaults
-    const title = searchParams.get("title") || "SELECTED WORKS (2012–2026)";
-    const category = searchParams.get("category") || "EXHIBITION ARCHIVE";
-    const specs = searchParams.get("specs") || "LEICA M10-R • FUJIFILM GFX 100 II";
+    const title = searchParams.get("title") || "dari elan";
+    const category = searchParams.get("category") || "Photography";
 
+    // Brand palette only (see DESIGN.md); no camera or date claims
     return new ImageResponse(
       (
         <div
@@ -19,99 +18,50 @@ export async function GET(request: Request) {
             width: "100%",
             display: "flex",
             flexDirection: "column",
-            alignItems: "flex-start",
             justifyContent: "space-between",
             backgroundColor: "#FFFDF4",
             padding: "80px 100px",
-            fontFamily: "sans-serif",
-            color: "#111111",
-            border: "1px solid #E5E5E0",
+            fontFamily: "serif",
+            color: "#1B1A17",
           }}
         >
-          {/* Header Brand */}
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "center",
               width: "100%",
-              borderBottom: "1px solid #D4D4D0",
-              paddingBottom: "30px",
+              borderBottom: "1px solid #DDD6C6",
+              paddingBottom: "28px",
+              fontFamily: "sans-serif",
+              fontSize: 24,
+              color: "#5C574E",
             }}
           >
-            <span
-              style={{
-                fontSize: 32,
-                fontWeight: 600,
-                letterSpacing: "0.25em",
-                color: "#111111",
-              }}
-            >
-              DARI ELAN
-            </span>
-            <span
-              style={{
-                fontSize: 16,
-                letterSpacing: "0.2em",
-                color: "#737373",
-                textTransform: "uppercase",
-              }}
-            >
-              {category}
+            <span>Elan Budikusumah</span>
+            <span>{category}</span>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: 88, lineHeight: 1.1, maxWidth: "960px" }}>{title}</span>
+            <span style={{ fontSize: 36, fontStyle: "italic", marginTop: "24px", color: "#5C574E" }}>
+              to be the link between humans and memories.
             </span>
           </div>
 
-          {/* Body Title */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              marginTop: "40px",
-              marginBottom: "40px",
-            }}
-          >
-            <span
-              style={{
-                fontSize: 58,
-                fontWeight: 300,
-                letterSpacing: "-0.02em",
-                lineHeight: 1.2,
-                color: "#111111",
-                maxWidth: "900px",
-              }}
-            >
-              {title}
-            </span>
-            <span
-              style={{
-                fontSize: 18,
-                letterSpacing: "0.15em",
-                color: "#A3A3A3",
-                marginTop: "24px",
-                textTransform: "uppercase",
-              }}
-            >
-              ELAN BUDIKUSUMAH — BALI, INDONESIA
-            </span>
-          </div>
-
-          {/* Footer EXIF & Spec bar */}
           <div
             style={{
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "center",
               width: "100%",
-              borderTop: "1px solid #D4D4D0",
-              paddingTop: "30px",
-              fontSize: 14,
-              letterSpacing: "0.2em",
-              color: "#737373",
-              textTransform: "uppercase",
+              borderTop: "1px solid #DDD6C6",
+              paddingTop: "28px",
+              fontFamily: "sans-serif",
+              fontSize: 22,
+              color: "#5C574E",
             }}
           >
-            <span>{specs}</span>
-            <span>DARIELAN.COM</span>
+            <span>Ubud &amp; Canggu, Bali</span>
+            <span style={{ borderBottom: "2px solid #D36F83" }}>darielan.com</span>
           </div>
         </div>
       ),
