@@ -20,12 +20,20 @@ export function useSearch() {
   return useMemo(() => new URLSearchParams(search), [search]);
 }
 
-/** Replaces the query string in place; Next.js keeps its router in sync with native history calls. */
-export function setSearch(next: URLSearchParams) {
+/**
+ * Updates the query string; Next.js keeps its router in sync with native history calls.
+ * `push` adds a history entry (marked `viewer`) instead of replacing the current one.
+ */
+export function setSearch(next: URLSearchParams, push = false) {
   const qs = next.toString();
-  window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+  const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+  if (push) window.history.pushState({ viewer: true }, "", url);
+  else window.history.replaceState(window.history.state?.viewer ? { viewer: true } : null, "", url);
   window.dispatchEvent(new Event(CHANGE));
 }
+
+// A back() is in flight: a second close (double tap, Escape plus click) must not step back twice
+let closing = false;
 
 /** Keeps the open series in ?work=<slug> so every frame is a shareable link. */
 export function useWorkParam(works: Work[]) {
@@ -34,10 +42,18 @@ export function useWorkParam(works: Work[]) {
   const index = slug ? works.findIndex((w) => w.slug === slug) : -1;
 
   const open = (i: number) => {
+    // Opened on this page with its own history entry: step back, so the phone's Back button and Close agree
+    if (i < 0 && window.history.state?.viewer) {
+      if (closing) return;
+      closing = true;
+      window.addEventListener("popstate", () => (closing = false), { once: true });
+      return window.history.back();
+    }
     const next = new URLSearchParams(params);
     if (i < 0) next.delete("work");
     else next.set("work", works[i].slug);
-    setSearch(next);
+    // Opening pushes an entry; moving between series replaces it
+    setSearch(next, i >= 0 && index < 0);
   };
 
   return { index, open, close: () => open(-1) };
