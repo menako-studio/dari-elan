@@ -21,7 +21,7 @@ A photographer's own room, not a stock portfolio grid: quiet, warm, unhurried im
 ## Operating Context
 
 - Content is edited by Elan in the embedded Sanity Studio at `/studio` (commercial projects, personal projects, products). Pages fall back to local mock data when Sanity is empty.
-- Ambient music (mimi bay) plays on the personal-project room only, started by the visitor.
+- Ambient music (Nujabes, Luv (sic) pt5 from 0:19) plays on the personal-project room only, starting on entry or on the first click where the browser blocks sound.
 
 ## Capabilities and Constraints
 
