@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 ## 1. Summary
-- **Purpose**: darielan.com, the portfolio of Elan Budikusumah, photographer and visual storyteller based in Ubud & Canggu, Bali. The site should feel like walking through a photo exhibition: the photographs lead, the interface recedes. Primary audience: prospective clients (CTA: write to elan@darielan.com).
+- **Purpose**: darielan.com, the portfolio of Elan Budikusumah, photographer and visual storyteller based in Denpasar, Bali. The site should feel like walking through a photo exhibition: the photographs lead, the interface recedes. Primary audience: prospective clients (CTA: write to elanobrokoli@gmail.com).
 - **Tagline**: *"to be the link between humans and memories."*
 - **Product truth**: see `PRODUCT.md`. Direction contract: `.impeccable/surfaces/app-website-page-tsx.md`. Design system: `DESIGN.md` (when present).
 - **References**: hideakihamada.com (structure and viewer), thelocalproject.com.au (mood), nevertoosmall.com (simplicity), `public/brand_guideline/darielan_BIM.pdf` (brand).
@@ -17,12 +17,14 @@
 - `app/(website)/layout.tsx`: fonts, metadata, Person JSON-LD, first-visit intro curtain (CSS only, once per session), skip link, `Navigation`, footer, `AmbientAudioPlayer`.
 - `app/(website)/page.tsx` + `HomeClient.tsx`: full-bleed exhibition entrance. Works list bottom-left; hover/focus crossfades the background; auto-advances every 6s (paused on hover/focus and for reduced motion).
 - `app/(website)/commercial/`: editorial rows (photo, title, label, first paragraph, inquiry link).
-- `app/(website)/personal-project/`: category filter from data, Grid/List (`?view=list`), hover preview in list view.
+- `app/(website)/personal-project/`: category filter from data, scattered Wall / List (`?view=list`), quiet-wall hover/click.
+- `app/(website)/film/`: short films from `lib/films.ts` (files in `public/films`), quiet wall + `<dialog>` player.
+- `app/(website)/journal/`: Elan's WordPress posts from `lib/journal.json` (snapshot), index by year + entry pages.
 - `app/(website)/about/page.tsx`: hero, approach, portrait, contact.
-- `app/(website)/shop/page.tsx`: "Prints", an inquiry catalogue (no cart). Each print links to email, or to a store URL if set in Sanity.
+- `app/(website)/shop/page.tsx`: "Prints", an inquiry catalogue (no cart). Each print links to email, or to a store URL if set in Sanity. Optional `format` (Print / Postcard / Framed print) shows under the title.
 - `components/WorkViewer.tsx`: single-frame viewer opened with `?work=<slug>` (Index / Back / Next, arrow keys, caption bottom-left, "Story +", counter "1 / N").
 - `components/Photo.tsx`: `next/image` wrapper with the "develop" fade-in.
-- `components/Navigation.tsx`, `BrandLogo.tsx`, `Brandmark.tsx` (generated 1:1 from `public/images/darielan-brandmark-pink.svg`), `AmbientAudioPlayer.tsx` (only on `/personal-project`, never autoplays).
+- `components/Navigation.tsx`, `BrandLogo.tsx`, `Brandmark.tsx` (generated 1:1 from `public/images/darielan-brandmark-pink.svg`), `AmbientAudioPlayer.tsx` (only on `/personal-project`; Nujabes loop, starts on entry or first gesture).
 - `lib/works.ts`: types, Sanity fetch with mock fallback, `ROOM_PATH`, `CONTACT_EMAIL`, `inquiryHref()`.
 - `sanity/`: schemas (`commercialProject`, `personalProject`, `product`), GROQ queries.
 
@@ -41,5 +43,6 @@
 - Respect `prefers-reduced-motion` (no auto-advance, no crossfade scale, no intro curtain).
 
 ## 6. Open items
+- Next version: a CMS for everything (journal, films and Behance-sourced works are static snapshots in `lib/` today).
 - Add real projects from Behance (Spaces of Belonging, What It Felt Like, Being Seen, Alone in a Crowd, Time To Be, The Spirit of the Game, Cikendi 05, Ordinary Beauty, Belonging, Sokhi) through Sanity.
 - Elan to review the drafted copy.

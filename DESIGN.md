@@ -154,7 +154,9 @@ A 1600px max container with 20px gutters (32px from `md`). Rooms use a 12-column
 
 - **Home:** first section is 100svh (min 560px) full-bleed; index bottom-left, tagline and location bottom-right.
 - **Commercial:** alternating 8/4 rows, image side flips on odd rows; images 3:2.
-- **Personal:** 2/3/4-column grid (mobile/md/xl) of 3:2 covers with labels beneath, or a list view with a floating 288px preview print on `lg`.
+- **Personal:** a scattered wall (after Elan's own moodboard): prints hang uncropped at their own aspect ratio on a 12-column grid, two per row, from a repeating 8-slot pattern of column starts and drops (`WALL` in `PersonalProjectClient.tsx`); phones hang one per row drifting across 6 columns. Captions read `(01) Title` in Inter. A list view keeps the floating 288px preview print on `lg`.
+- **Film:** the same quiet wall as a 2/4/5-column grid of vertical frames (landscape films span two); muted loops play on hover, a native `<dialog>` plays with sound.
+- **Journal:** Read mode. Entries grouped by year (sticky year at `md`), Garamond titles, date and Elan's own excerpt; an entry page is a 36rem column of 19px Garamond with `white-space: pre-line` for his line breaks.
 - **Prints:** 3-column grid. Each print sits in a passe-partout sized to the photograph (the same 20px / 32px border on all four sides, using its aspect ratio from Sanity), and every print hangs on a shared bottom line inside a 4:5 wall space on desktop.
 - **Viewer:** full viewport, three rows: controls top, photo `object-contain` middle, caption bottom-left and counter bottom-right.
 
@@ -186,7 +188,7 @@ Square corners everywhere, enforced globally (`border-radius: 0 !important`) per
 ### Navigation
 - Inter 15px, wordmark left (28-32px tall), words right, "Work with Elan" outline button last.
 - Home: fixed, transparent, white text over the photo; settles onto paper with a `rule` bottom border after the hero. Other rooms: sticky on paper.
-- Active link: pink underline. Mobile: "Menu" / "Close" word toggle opening a full-screen paper panel with 2rem Garamond links divided by rules, tagline and pink brandmark at the foot.
+- Active link: pink underline. Below 1024px (`lg`): "Menu" / "Close" word toggle opening a full-screen paper panel with 2rem Garamond links divided by rules, tagline and pink brandmark at the foot.
 
 ### Exhibition Wall (home)
 Full-bleed photos stacked; only the active one shows. Crossfade 700ms on the gallery ease with a 1.03 to 1 settle. Auto-advances every 6s; pauses while the index is hovered or focused; never runs under reduced motion. Hovering or focusing an index entry swaps the wall. "Now showing" announced politely.
@@ -197,8 +199,14 @@ Single-frame dialog on paper. Words for every control: "Index" (close), "Back", 
 ### Photo
 Every content photo uses the develop effect: from 10px blur to sharp over 1.1s, once. When a tiny blurred preview exists (`blurDataURL`: Sanity LQIP, or `lib/blur.ts` for local photos) the preview shows at once with clean edges and the photo sharpens from it on arrival; without one the photo also fades in from opacity 0. An inline script in the layout marks each photo as arrived on its `load` event, so the develop never waits for hydration. Sits on a `paper-deep` mat while loading. Contained photos pass `style={{ objectFit: "contain" }}` so the preview matches the photo's bounds.
 
+### Quiet Wall (Personal, Film)
+Prints and frames rest at `saturate(0.25) brightness(0.8)` so the room stays quiet. Hover or keyboard focus brings one to true colour and a 1.02 scale over 700ms on the gallery ease, its title to `pink-deep`, and the rest of the wall down to 55% opacity. Touch screens have no hover: the print crossing the middle band of the screen comes into colour (films also play, muted). A click lifts the print to 1.05 while the others fall to 15% over 260ms, then the viewer opens; reduced motion opens at once.
+
+### Pagination (Commercial, Personal)
+Rooms show 8 stories (Commercial) or 12 prints (Personal) a page. A hairline rule, then "Previous" left and "Next" right as underlined words, with page numbers between them in Inter; the current page is ink with a pink underline (`aria-current="page"`), the rest `muted`, gaps as "…" (first, last and the pages around the current one). Below `sm` the numbers give way to "Page 2 of 7". Each page is a real link (`?page=n`) pushed onto history, so Back walks back through pages; changing page scrolls to the top of the works. Wall numbering `(13)` continues across pages.
+
 ### Sound Control
-Personal room only, bottom-right, paper 95% with a rule border. "Sound off" / "Sound on" words, track name in muted, "Next". Silent until asked.
+Personal room only, bottom-right, paper 95% with a rule border. "Sound on" / "Sound off" words and the track name in muted. Nujabes, Luv (sic) pt5 (trimmed to start at 0:19) loops from entering the room; where the browser blocks sound it starts on the visitor's first click or key press. Turning it off holds for the visit.
 
 ### Intro Curtain
 First visit per session: paper curtain with the pink brandmark and italic tagline. The mark fades in over 0.7s and out at 0.95-1.25s, before the paper lifts at 1.2s over 0.8s, so the tagline never overlaps the page's text. CSS-only, skipped under reduced motion and without JS.

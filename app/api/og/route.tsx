@@ -26,7 +26,7 @@ export async function GET(request: Request) {
 
     const title = searchParams.get("title") || "dari elan";
     const category = searchParams.get("category") || "Photography";
-    const labels = `Elan Budikusumah${category}Ubud & Canggu, Balidarielan.com`;
+    const labels = `Elan Budikusumah${category}Denpasar, Balidarielan.com`;
 
     const [serif, serifItalic, sans] = await Promise.all([
       loadFont("EB+Garamond", title),
@@ -90,7 +90,7 @@ export async function GET(request: Request) {
               color: "#5C574E",
             }}
           >
-            <span>Ubud &amp; Canggu, Bali</span>
+            <span>Denpasar, Bali</span>
             <span style={{ borderBottom: "2px solid #D36F83" }}>darielan.com</span>
           </div>
         </div>

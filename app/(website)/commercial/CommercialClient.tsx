@@ -2,11 +2,16 @@
 
 import Photo from "@/components/Photo";
 import WorkViewer from "@/components/WorkViewer";
+import Pagination, { usePage } from "@/components/Pagination";
 import { inquiryHref, labelOf, type Work } from "@/lib/works";
 import { useWorkParam } from "@/lib/useWorkParam";
 
+// Eight stories a page keeps the room to a walk, not a scroll marathon
+const PER_PAGE = 8;
+
 export default function CommercialClient({ works }: { works: Work[] }) {
   const { index, open, close } = useWorkParam(works);
+  const { page, pages, start, end } = usePage(works.length, PER_PAGE);
 
   return (
     <>
@@ -18,49 +23,53 @@ export default function CommercialClient({ works }: { works: Work[] }) {
         </p>
       </header>
 
-      <ol className="mx-auto max-w-[1600px] px-5 md:px-8">
-        {works.map((w, i) => {
-          const flip = i % 2 === 1;
-          return (
-            <li key={w.id} className="grid gap-6 border-t border-rule py-12 md:grid-cols-12 md:gap-8 md:py-20">
-              <button
-                type="button"
-                onClick={() => open(i)}
-                aria-label={`Open ${w.title}`}
-                className={`group relative block aspect-[3/2] cursor-pointer overflow-hidden bg-paper-deep md:col-span-8 ${
-                  flip ? "md:order-2 md:col-start-5" : ""
-                }`}
-              >
-                <Photo
-                  src={w.cover}
-                  blurDataURL={w.blur}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) calc(100vw - 40px), 66vw"
-                  priority={i === 0}
-                  className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-                />
-              </button>
+      <section id="works" aria-label="Works" className="mx-auto max-w-[1600px] scroll-mt-20 px-5 pb-24 md:scroll-mt-24 md:px-8 md:pb-32">
+        <ol start={start + 1}>
+          {works.slice(start, end).map((w, n) => {
+            const i = start + n;
+            const flip = n % 2 === 1;
+            return (
+              <li key={w.id} className="grid gap-6 border-t border-rule py-12 md:grid-cols-12 md:gap-8 md:py-20">
+                <button
+                  type="button"
+                  onClick={() => open(i)}
+                  aria-label={`Open ${w.title}`}
+                  className={`group relative block aspect-[3/2] cursor-pointer overflow-hidden bg-paper-deep md:col-span-8 ${
+                    flip ? "md:order-2 md:col-start-5" : ""
+                  }`}
+                >
+                  <Photo
+                    src={w.cover}
+                    blurDataURL={w.blur}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) calc(100vw - 40px), 66vw"
+                    priority={n === 0}
+                    className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+                  />
+                </button>
 
-              <div className={`flex flex-col md:col-span-4 ${flip ? "md:order-1 md:col-start-1" : ""}`}>
-                <h2 className="font-serif text-[1.875rem] leading-tight md:text-[2.25rem]">{w.title}</h2>
-                <p className="label mt-1 text-base text-muted">
-                  {[labelOf(w), w.client].filter(Boolean).join(" · ")}
-                </p>
-                {w.story && <p className="mt-6 line-clamp-6 max-w-[32rem]">{w.story.split(/\n\n+/)[0]}</p>}
-                <div className="label mt-8 flex flex-wrap gap-x-6 gap-y-2 text-base md:mt-auto md:pt-8">
-                  <button type="button" onClick={() => open(i)} className="cursor-pointer underline decoration-pink underline-offset-4 hover:text-pink-deep">
-                    View {w.images.length > 1 ? `${w.images.length} photographs` : "the photograph"}
-                  </button>
-                  <a href={inquiryHref(`A project like "${w.title}"`)} className="underline decoration-rule underline-offset-4 hover:text-pink-deep">
-                    Ask about a similar project
-                  </a>
+                <div className={`flex flex-col md:col-span-4 ${flip ? "md:order-1 md:col-start-1" : ""}`}>
+                  <h2 className="font-serif text-[1.875rem] leading-tight md:text-[2.25rem]">{w.title}</h2>
+                  <p className="label mt-1 text-base text-muted">
+                    {[labelOf(w), w.client].filter(Boolean).join(" · ")}
+                  </p>
+                  {w.story && <p className="mt-6 line-clamp-6 max-w-[32rem]">{w.story.split(/\n\n+/)[0]}</p>}
+                  <div className="label mt-8 flex flex-wrap gap-x-6 gap-y-2 text-base md:mt-auto md:pt-8">
+                    <button type="button" onClick={() => open(i)} className="cursor-pointer underline decoration-pink underline-offset-4 hover:text-pink-deep">
+                      View {w.images.length > 1 ? `${w.images.length} photographs` : "the photograph"}
+                    </button>
+                    <a href={inquiryHref(`A project like "${w.title}"`)} className="underline decoration-rule underline-offset-4 hover:text-pink-deep">
+                      Ask about a similar project
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            );
+          })}
+        </ol>
+        <Pagination page={page} pages={pages} anchor="works" />
+      </section>
 
       <WorkViewer works={works} index={index} onChange={open} onClose={close} />
     </>

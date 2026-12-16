@@ -15,6 +15,8 @@ export default function Photo({ className = "", alt, blurDataURL, ...props }: Im
       blurDataURL={blurDataURL}
       placeholder={blurDataURL ? "blur" : "empty"}
       data-preview={!!blurDataURL}
+      // The layout's inline script may set data-loaded before React hydrates
+      suppressHydrationWarning
       className={`develop ${className}`}
     />
   );

@@ -6,10 +6,10 @@ export function generatePersonJsonLd() {
     alternateName: "dari elan",
     jobTitle: "Photographer",
     url: "https://darielan.com",
-    email: "mailto:elan@darielan.com",
+    email: "mailto:elanobrokoli@gmail.com",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bali",
+      addressLocality: "Denpasar, Bali",
       addressCountry: "Indonesia",
     },
     sameAs: [

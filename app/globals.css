@@ -137,6 +137,80 @@ html.intro-seen .intro-curtain {
   }
 }
 
+/* Personal room: a scattered wall. Prints rest desaturated and a little dark, so the room stays quiet;
+   the one the visitor reaches for comes up to its true colour and steps forward. */
+.wall-print {
+  grid-column: var(--phone);
+}
+@media (min-width: 768px) {
+  .wall-print {
+    grid-column: var(--desk);
+    grid-row: var(--row);
+    margin-top: var(--drop);
+    align-self: start;
+  }
+}
+.wall-frame {
+  transition:
+    transform 0.7s var(--ease-gallery),
+    opacity 0.7s var(--ease-gallery);
+}
+.wall-frame :is(img, video) {
+  filter: saturate(0.25) brightness(0.8);
+  transition: filter 0.7s var(--ease-gallery);
+}
+.wall-title {
+  transition: color 0.3s;
+}
+.wall-print button:focus-visible .wall-frame :is(img, video),
+.wall-print[data-lit] .wall-frame :is(img, video),
+.wall-print[data-opening] .wall-frame :is(img, video) {
+  filter: none;
+}
+.wall-print button:focus-visible .wall-frame,
+.wall-print[data-lit] .wall-frame {
+  transform: scale(1.02);
+}
+.wall-print button:focus-visible .wall-title,
+.wall-print[data-opening] .wall-title {
+  color: var(--color-pink-deep);
+}
+@media (hover: hover) {
+  .wall-print button:hover .wall-frame :is(img, video) {
+    filter: none;
+  }
+  .wall-print button:hover .wall-frame {
+    transform: scale(1.02);
+  }
+  .wall-print button:hover .wall-title {
+    color: var(--color-pink-deep);
+  }
+  /* The rest of the wall steps back while one print is held */
+  .wall:has(.wall-print button:hover) .wall-print:not(:has(button:hover)) .wall-frame {
+    opacity: 0.55;
+  }
+}
+/* Click: the chosen print lifts off the wall and the others fall away, then the viewer takes over */
+.wall[data-opening] .wall-print:not([data-opening]) {
+  opacity: 0.15;
+  transition: opacity 0.26s ease-out;
+}
+.wall-print[data-opening] .wall-frame {
+  transform: scale(1.05);
+  transition-duration: 0.26s;
+}
+
+/* Set by the layout's inline script on ?page=2+; Pagination clears it. The animation is the fallback if JS never runs. */
+html.paged #works {
+  visibility: hidden;
+  animation: paged-reveal 0s 3s forwards;
+}
+@keyframes paged-reveal {
+  to {
+    visibility: visible;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-curtain {
     display: none;

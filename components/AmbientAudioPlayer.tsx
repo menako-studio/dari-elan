@@ -3,70 +3,74 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const PLAYLIST = [
-  { title: "a new place", src: "/musics/mimi_bay_a_new_place.mp3" },
-  { title: "columbia road", src: "/musics/mimi_bay-columbia_road.mp3" },
-  { title: "u know me so well", src: "/musics/mimi_bay-u_know_me_so_well.mp3" },
-];
+// Trimmed to start at 0:19 of the original track (public/musics, made with ffmpeg -ss 19)
+const TRACK = { title: "Nujabes, Luv (sic) pt5", src: "/musics/nujabes-luv-sic-pt5.mp3" };
 
-/** Room sound for Personal work only. Silent until the visitor asks for it. */
+/**
+ * Room sound for Personal work only. It starts on entering the room; browsers that block sound
+ * before the visitor has touched the page get it on their first click or key press instead.
+ * Once the visitor turns it off, it stays off for the visit.
+ */
 export default function AmbientAudioPlayer() {
   const pathname = usePathname();
   const inRoom = pathname.startsWith("/personal-project");
   const audio = useRef<HTMLAudioElement | null>(null);
-  const trackRef = useRef(0);
-  const [track, setTrack] = useState(0);
+  const mutedByVisitor = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   // One element for the whole visit; its own events drive the UI.
   useEffect(() => {
-    const el = new Audio();
+    const el = new Audio(TRACK.src);
+    el.loop = true;
     el.preload = "none";
+    el.volume = 0.6;
     el.onplay = () => setPlaying(true);
     el.onpause = () => setPlaying(false);
-    el.onended = () => load((trackRef.current + 1) % PLAYLIST.length);
     audio.current = el;
     return () => el.pause();
   }, []);
 
-  // Leaving the room stops the sound.
   useEffect(() => {
-    if (!inRoom) audio.current?.pause();
-  }, [inRoom]);
-
-  function load(i: number) {
     const el = audio.current;
     if (!el) return;
-    trackRef.current = i;
-    setTrack(i);
-    el.src = PLAYLIST[i].src;
-    el.play().catch(() => {});
-  }
+    if (!inRoom) return el.pause();
+    if (mutedByVisitor.current) return;
+
+    const start = () => {
+      if (!mutedByVisitor.current) el.play().catch(() => {});
+    };
+    const firstGesture = ["pointerdown", "keydown"] as const;
+    el.play().catch(() => firstGesture.forEach((t) => window.addEventListener(t, start, { once: true })));
+    return () => firstGesture.forEach((t) => window.removeEventListener(t, start));
+  }, [inRoom]);
 
   const toggle = () => {
     const el = audio.current;
     if (!el) return;
+    mutedByVisitor.current = playing;
     if (playing) el.pause();
-    else if (el.src) el.play().catch(() => {});
-    else load(track);
+    else el.play().catch(() => {});
   };
 
   if (!inRoom) return null;
 
   return (
     <div className="label fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 flex items-center gap-4 border border-rule bg-paper/95 px-4 py-2.5 text-[0.9375rem] backdrop-blur-sm">
-      <button type="button" onClick={toggle} aria-pressed={playing} className="cursor-pointer hover:text-pink-deep">
+      {/* pointerdown here must not count as the "first gesture" that turns the sound on */}
+      <button
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
+        onClick={toggle}
+        aria-pressed={playing}
+        className="cursor-pointer hover:text-pink-deep"
+      >
         {playing ? "Sound on" : "Sound off"}
       </button>
       {playing && (
-        <>
-          <span className="max-w-[11rem] truncate text-muted" aria-live="polite">
-            mimi bay, {PLAYLIST[track].title}
-          </span>
-          <button type="button" onClick={() => load((track + 1) % PLAYLIST.length)} className="cursor-pointer hover:text-pink-deep">
-            Next
-          </button>
-        </>
+        <span className="max-w-[13rem] truncate text-muted" aria-live="polite">
+          {TRACK.title}
+        </span>
       )}
     </div>
   );

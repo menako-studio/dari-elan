@@ -10,6 +10,8 @@ import { CONTACT_EMAIL } from "@/lib/works";
 const LINKS = [
   { href: "/commercial", label: "Commercial" },
   { href: "/personal-project", label: "Personal" },
+  { href: "/film", label: "Film" },
+  { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
   { href: "/shop", label: "Prints" },
 ];
@@ -18,6 +20,8 @@ export default function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  // The footer repeats the rooms and the contact line: once it shows, the header steps aside
+  const [atFooter, setAtFooter] = useState(false);
   const home = pathname === "/";
   // Home opens on a full-bleed photograph: the header floats over it in white (BIM background control)
   // and settles onto paper once the visitor scrolls past it.
@@ -56,11 +60,22 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [home]);
 
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [pathname]);
+
   return (
     <>
       <header
         ref={headerRef}
-        className={`label z-50 w-full border-b text-[0.9375rem] transition-colors duration-500 ${
+        inert={atFooter && !open}
+        className={`label z-50 w-full border-b text-[0.9375rem] transition-[color,background-color,border-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          atFooter && !open ? "-translate-y-full" : ""
+        } ${
           home ? "fixed inset-x-0 top-0" : "sticky top-0"
         } ${overPhoto ? "border-transparent text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]" : "border-rule bg-paper/95 text-ink backdrop-blur-sm"}`}
       >
@@ -69,7 +84,7 @@ export default function Navigation() {
             <BrandLogo className="h-7 w-auto md:h-8" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {LINKS.map(({ href, label }) => {
               const active = pathname.startsWith(href);
               return (
@@ -101,7 +116,7 @@ export default function Navigation() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="relative z-10 cursor-pointer py-2 md:hidden"
+            className="relative z-10 cursor-pointer py-2 lg:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -113,7 +128,7 @@ export default function Navigation() {
         <div
           ref={sheetRef}
           id="mobile-menu"
-          className="fixed inset-0 z-[45] flex flex-col bg-paper px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-ink md:hidden"
+          className="fixed inset-0 z-[45] flex flex-col overflow-y-auto bg-paper px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-ink lg:hidden"
         >
           <nav aria-label="Main" className="flex flex-col">
             {LINKS.map(({ href, label }) => {

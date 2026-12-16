@@ -61,7 +61,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
-            <ul className="label group/index space-y-1.5 text-base">
+            <ul className="group/index space-y-2 md:space-y-2.5">
               {works.map((w, i) => (
                 <li key={w.id}>
                   <Link
@@ -72,28 +72,20 @@ export default function HomeClient({ works }: { works: Work[] }) {
                       i === active ? "opacity-100" : "opacity-90 group-hover/index:opacity-80"
                     } hover:!opacity-100`}
                   >
-                    <span className="font-medium">{w.title}</span>
-                    {labelOf(w) && <span className="text-white/95">, {labelOf(w)}</span>}
+                    {/* The title is what the visitor reads; kind and year sit back as a quiet label */}
+                    <span className="font-serif text-[1.375rem] leading-tight md:text-[1.625rem]">{w.title}</span>
+                    {labelOf(w) && <span className="label ml-2.5 text-white/85">{labelOf(w)}</span>}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="label mt-5 flex gap-6 text-[0.9375rem]">
-              <Link href="/commercial" className="underline underline-offset-4 hover:text-white/75">
-                Commercial
-              </Link>
-              <Link href="/personal-project" className="underline underline-offset-4 hover:text-white/75">
-                Personal
-              </Link>
-            </div>
           </nav>
 
           <div className="max-w-sm md:text-right">
             <p className="font-serif text-2xl italic leading-snug md:text-[1.75rem]">
               to be the link between humans and memories.
             </p>
-            <p className="label mt-3 text-[0.9375rem]">Ubud &amp; Canggu, Bali</p>
-            <p className="label mt-1 text-[0.9375rem] text-white/90" aria-live="polite">
+            <p className="label mt-3 text-[0.9375rem] text-white/90" aria-live="polite">
               Now showing: {current?.title}
             </p>
           </div>

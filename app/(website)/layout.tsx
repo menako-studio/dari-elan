@@ -43,6 +43,8 @@ export const metadata: Metadata = {
 
 // Show the brandmark curtain once per visit; set before paint so it never flashes.
 const introScript = `try{if(sessionStorage.getItem('de-intro'))document.documentElement.classList.add('intro-seen');sessionStorage.setItem('de-intro','1')}catch(e){}`;
+// Rooms are rendered once, at page 1: a link to a later page hides the works until that page has replaced it
+const pagedScript = `if(/[?&]page=([2-9]|\\d\\d)/.test(location.search))document.documentElement.classList.add('paged');`;
 // Marks a .develop photo as arrived the moment it loads, so it never waits for React to hydrate
 const developScript = `document.addEventListener('load',function(e){var t=e.target;if(t.classList&&t.classList.contains('develop'))t.setAttribute('data-loaded','true')},true);`;
 
@@ -56,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${garamond.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript + developScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript + pagedScript + developScript }} />
         <noscript>
           <style>{`.develop{opacity:1;filter:none}.intro-curtain{display:none}`}</style>
         </noscript>
@@ -83,7 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <AmbientAudioPlayer />
 
-        <footer className="border-t border-rule">
+        <footer id="site-footer" className="border-t border-rule">
           <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-16 md:grid-cols-12 md:px-8 md:py-24">
             <div className="md:col-span-7">
               <p className="max-w-[18ch] font-serif text-[2rem] leading-[1.15] md:text-[2.75rem]">
@@ -101,6 +103,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <ul className="space-y-2">
                 <li><Link href="/commercial" className="hover:text-pink-deep">Commercial</Link></li>
                 <li><Link href="/personal-project" className="hover:text-pink-deep">Personal</Link></li>
+                <li><Link href="/film" className="hover:text-pink-deep">Film</Link></li>
+                <li><Link href="/journal" className="hover:text-pink-deep">Journal</Link></li>
                 <li><Link href="/about" className="hover:text-pink-deep">About</Link></li>
                 <li><Link href="/shop" className="hover:text-pink-deep">Prints</Link></li>
               </ul>
@@ -123,7 +127,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <BrandLogo className="h-[25px] w-auto text-ink" />
               <span>© {new Date().getFullYear()} Elan Budikusumah</span>
             </div>
-            <span>Ubud &amp; Canggu, Bali, Indonesia</span>
+            <span>Denpasar, Bali, Indonesia</span>
           </div>
         </footer>
       </body>

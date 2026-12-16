@@ -22,6 +22,8 @@ export interface Work {
   cover: string;
   /** Tiny blurred preview of the cover, shown while it loads. */
   blur?: string;
+  /** Width / height of the cover, so walls can hang it uncropped. */
+  ratio?: number;
   images: string[];
 }
 
@@ -32,6 +34,8 @@ export interface Print {
   blur?: string;
   /** Width / height of the photograph, so its mat can fit it exactly. */
   ratio?: number;
+  /** Print, Postcard or Framed print. */
+  format?: string;
   description?: string;
   price?: string;
   link?: string;
@@ -42,7 +46,7 @@ export const ROOM_PATH: Record<Room, string> = {
   personal: "/personal-project",
 };
 
-export const CONTACT_EMAIL = "elan@darielan.com";
+export const CONTACT_EMAIL = "elanobrokoli@gmail.com";
 
 // Sanity returns image objects; local fallback uses public paths.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,6 +63,7 @@ interface SanityProject {
   description?: string;
   mainImage?: unknown;
   lqip?: string;
+  ratio?: number;
   gallery?: unknown[];
 }
 
@@ -77,6 +82,7 @@ function toWork(p: SanityProject, room: Room): Work | null {
     story: p.description || undefined,
     cover,
     blur: p.lqip || undefined,
+    ratio: p.ratio || undefined,
     images: [cover, ...gallery.filter((g) => g !== cover)],
   };
 }
@@ -102,6 +108,7 @@ export const getWorks = (room: Room) =>
 interface SanityProduct {
   _id: string;
   title: string;
+  format?: string;
   description?: string;
   price?: string;
   link?: string;
@@ -114,7 +121,7 @@ export const getPrints = () =>
   fetchOr<Print>(getProductsQuery, MOCK_PRINTS, (p: SanityProduct) => {
     const image = src(p.mainImage, 1600);
     return image
-      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, description: p.description, price: p.price, link: p.link }
+      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, format: p.format, description: p.description, price: p.price, link: p.link }
       : null;
   });
 

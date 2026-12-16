@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "${family}",
+        "createdAt": "2026-12-16T09:31:30.889Z",
+        "reason": "agent triage: OG route's Google Fonts loader variable; it only ever loads EB Garamond and Inter, the documented fonts"
+      }
+    ]
+  }
+}
