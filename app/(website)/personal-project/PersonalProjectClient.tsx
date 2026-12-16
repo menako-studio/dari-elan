@@ -3,10 +3,14 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Photo from "@/components/Photo";
-import WorkViewer from "@/components/WorkViewer";
+import dynamic from "next/dynamic";
 import Pagination, { usePage } from "@/components/Pagination";
 import { type Work } from "@/lib/works";
 import { setSearch, useSearch, useWorkParam } from "@/lib/useWorkParam";
+
+// The viewer (Radix dialog + framer-motion) renders nothing until a work opens, so its code
+// loads after the room hydrates instead of delaying the first paint.
+const WorkViewer = dynamic(() => import("@/components/WorkViewer"), { ssr: false });
 
 /**
  * Where each print hangs on the scattered wall, as a repeating pattern of rows with two prints each.
