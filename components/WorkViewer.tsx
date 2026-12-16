@@ -115,7 +115,9 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       alt={`${work.title}, frame ${frame + 1} of ${total}`}
                       fill
                       sizes="(max-width: 768px) calc(100vw - 40px), 86vw"
-                      priority
+                      // Rendered in the browser only, so a <head> preload would come too late
+                      loading="eager"
+                      fetchPriority="high"
                       placeholder={frame === 0 && work.blur ? "blur" : "empty"}
                       blurDataURL={frame === 0 ? work.blur : undefined}
                       style={{ objectFit: "contain" }} // also sizes the blur preview to the photo

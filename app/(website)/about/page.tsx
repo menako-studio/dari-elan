@@ -29,7 +29,8 @@ export default function AboutPage() {
           src="/images/slowly.jpg"
           alt="Light moving across dark water"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           placeholder="blur"
           blurDataURL={LOCAL_BLUR["/images/slowly.jpg"]}

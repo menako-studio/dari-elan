@@ -39,7 +39,8 @@ export default function HomeClient({ works }: { works: Work[] }) {
             alt={i === active ? `${w.title} by Elan Budikusumah` : ""}
             aria-hidden={i !== active}
             fill
-            priority={i === 0}
+            preload={i === 0}
+            fetchPriority={i === 0 ? "high" : undefined}
             sizes="100vw"
             placeholder={w.blur ? "blur" : "empty"}
             blurDataURL={w.blur}
