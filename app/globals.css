@@ -211,6 +211,10 @@ html.paged #works {
   }
 }
 
+.brandmark {
+  mask: url("/images/brandmark-mask.svg") center / contain no-repeat;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-curtain {
     display: none;
