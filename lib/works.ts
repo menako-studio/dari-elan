@@ -22,6 +22,8 @@ export interface Work {
   cover: string;
   /** Tiny blurred preview of the cover, shown while it loads. */
   blur?: string;
+  /** Width / height of the cover, so walls can hang it uncropped. */
+  ratio?: number;
   images: string[];
 }
 
@@ -59,6 +61,7 @@ interface SanityProject {
   description?: string;
   mainImage?: unknown;
   lqip?: string;
+  ratio?: number;
   gallery?: unknown[];
 }
 
@@ -77,6 +80,7 @@ function toWork(p: SanityProject, room: Room): Work | null {
     story: p.description || undefined,
     cover,
     blur: p.lqip || undefined,
+    ratio: p.ratio || undefined,
     images: [cover, ...gallery.filter((g) => g !== cover)],
   };
 }

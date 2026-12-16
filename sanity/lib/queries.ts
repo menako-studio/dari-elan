@@ -9,6 +9,7 @@ export const getCommercialProjectsQuery = groq`
     category,
     mainImage,
     "lqip": mainImage.asset->metadata.lqip,
+    "ratio": mainImage.asset->metadata.dimensions.aspectRatio,
     gallery,
     description,
     client,
@@ -25,6 +26,7 @@ export const getPersonalProjectsQuery = groq`
     category,
     mainImage,
     "lqip": mainImage.asset->metadata.lqip,
+    "ratio": mainImage.asset->metadata.dimensions.aspectRatio,
     gallery,
     description,
     date
