@@ -43,7 +43,7 @@ export default function AboutPage() {
           <h1 className="font-serif text-[2.25rem] leading-[1.15] md:text-[3.25rem]">
             Hi, I&rsquo;m Elan Budikusumah.
           </h1>
-          <p className="label mt-4 text-base text-muted">Photographer and visual storyteller in Ubud &amp; Canggu, Bali</p>
+          <p className="label mt-4 text-base text-muted">Photographer and visual storyteller in Denpasar, Bali</p>
           {/* Source portrait is 276px: never shown larger than that */}
           <div className="relative mt-12 aspect-square w-full max-w-[276px] overflow-hidden bg-paper-deep">
             <Photo src="/images/elan.jpeg" alt="Portrait of Elan Budikusumah" fill sizes="276px" className="object-cover" />

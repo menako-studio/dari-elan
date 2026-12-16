@@ -42,7 +42,7 @@ export const ROOM_PATH: Record<Room, string> = {
   personal: "/personal-project",
 };
 
-export const CONTACT_EMAIL = "elan@darielan.com";
+export const CONTACT_EMAIL = "elanobrokoli@gmail.com";
 
 // Sanity returns image objects; local fallback uses public paths.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

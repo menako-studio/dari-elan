@@ -1,7 +1,7 @@
 # PROJECT_STATE.md
 
 ## 1. Summary
-- **Purpose**: darielan.com, the portfolio of Elan Budikusumah, photographer and visual storyteller based in Ubud & Canggu, Bali. The site should feel like walking through a photo exhibition: the photographs lead, the interface recedes. Primary audience: prospective clients (CTA: write to elan@darielan.com).
+- **Purpose**: darielan.com, the portfolio of Elan Budikusumah, photographer and visual storyteller based in Denpasar, Bali. The site should feel like walking through a photo exhibition: the photographs lead, the interface recedes. Primary audience: prospective clients (CTA: write to elanobrokoli@gmail.com).
 - **Tagline**: *"to be the link between humans and memories."*
 - **Product truth**: see `PRODUCT.md`. Direction contract: `.impeccable/surfaces/app-website-page-tsx.md`. Design system: `DESIGN.md` (when present).
 - **References**: hideakihamada.com (structure and viewer), thelocalproject.com.au (mood), nevertoosmall.com (simplicity), `public/brand_guideline/darielan_BIM.pdf` (brand).

@@ -123,7 +123,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <BrandLogo className="h-[25px] w-auto text-ink" />
               <span>© {new Date().getFullYear()} Elan Budikusumah</span>
             </div>
-            <span>Ubud &amp; Canggu, Bali, Indonesia</span>
+            <span>Denpasar, Bali, Indonesia</span>
           </div>
         </footer>
       </body>

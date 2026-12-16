@@ -27,7 +27,7 @@ A photographer's own room, not a stock portfolio grid: quiet, warm, unhurried im
 
 - Next.js 16 App Router, Tailwind v4, Framer Motion, Sanity.
 - Shop is an inquiry catalogue, not a store: no cart, no checkout. Each edition leads to an email inquiry.
-- Location: Ubud & Canggu, Bali, Indonesia. Contact: elan@darielan.com, Instagram @elanbudikusumah, Behance, LinkedIn.
+- Location: Denpasar, Bali, Indonesia. Contact: elanobrokoli@gmail.com, Instagram @elanbudikusumah, Behance, LinkedIn.
 - Undecided: real print prices, real client names, real EXIF per photo. These come from Sanity only.
 
 ## Brand Commitments
