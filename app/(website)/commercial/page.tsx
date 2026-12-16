@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getWorks } from "@/lib/works";
+import { getWorks } from "@/lib/data";
 import CommercialClient from "./CommercialClient";
 
 export const revalidate = 60;

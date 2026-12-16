@@ -1,4 +1,4 @@
-import { getWorks } from "@/lib/works";
+import { getWorks } from "@/lib/data";
 import HomeClient from "./HomeClient";
 
 export const revalidate = 60;

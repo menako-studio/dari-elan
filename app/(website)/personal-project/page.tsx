@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getWorks } from "@/lib/works";
+import { getWorks } from "@/lib/data";
 import PersonalProjectClient from "./PersonalProjectClient";
 
 export const revalidate = 60;
