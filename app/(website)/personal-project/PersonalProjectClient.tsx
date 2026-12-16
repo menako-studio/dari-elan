@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import Image from "next/image";
 import Photo from "@/components/Photo";
 import WorkViewer from "@/components/WorkViewer";
+import Pagination, { usePage } from "@/components/Pagination";
 import { type Work } from "@/lib/works";
 import { setSearch, useSearch, useWorkParam } from "@/lib/useWorkParam";
 
@@ -25,6 +26,8 @@ const WALL: { start: number; span: number; drop: number }[] = [
 const PHONE = ["1 / span 4", "3 / span 4", "2 / span 4", "1 / span 5", "2 / span 5"];
 
 const OPEN_DELAY = 260;
+// Six wall rows a page: enough to wander, short enough to reach the end
+const PER_PAGE = 12;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function PersonalProjectClient({ works }: { works: Work[] }) {
@@ -45,6 +48,8 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
     [works, category],
   );
   const { index, open, close } = useWorkParam(shown);
+  const { page, pages, start, end } = usePage(shown.length, PER_PAGE);
+  const onPage = shown.slice(start, end);
 
   // Touch screens have no hover: the print crossing the middle of the screen comes into colour instead
   useEffect(() => {
@@ -73,6 +78,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
     if (value) next.set(key, value);
     else next.delete(key);
     next.delete("work");
+    next.delete("page");
     setSearch(next);
   };
 
@@ -111,15 +117,16 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
         </div>
       </header>
 
-      <section aria-label="Works" className="mx-auto min-h-[50vh] max-w-[1600px] px-5 pb-32 md:px-8 md:pb-48">
+      <section id="works" aria-label="Works" className="mx-auto min-h-[50vh] scroll-mt-20 md:scroll-mt-24 max-w-[1600px] px-5 pb-32 md:px-8 md:pb-48">
         {view === "wall" ? (
           <ul
             ref={wallRef}
             data-opening={opening !== null || undefined}
             className="wall grid grid-cols-6 gap-x-4 gap-y-16 pt-8 md:grid-cols-12 md:gap-x-6 md:gap-y-12 md:pt-16"
           >
-            {shown.map((w, i) => {
-              const slot = WALL[i % WALL.length];
+            {onPage.map((w, n) => {
+              const i = start + n;
+              const slot = WALL[n % WALL.length];
               const ratio = w.ratio ?? 3 / 2;
               const span = ratio < 1 ? slot.span - 1 : slot.span;
               return (
@@ -129,9 +136,9 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
                   data-opening={opening === i || undefined}
                   style={
                     {
-                      "--phone": PHONE[i % PHONE.length],
+                      "--phone": PHONE[n % PHONE.length],
                       "--desk": `${Math.min(slot.start, 13 - span)} / span ${span}`,
-                      "--row": Math.floor(i / 2) + 1,
+                      "--row": Math.floor(n / 2) + 1,
                       "--drop": `${slot.drop}rem`,
                     } as CSSProperties
                   }
@@ -158,18 +165,18 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
           </ul>
         ) : (
           <ul className="label border-t border-rule text-base">
-            {shown.map((w, i) => (
+            {onPage.map((w, n) => (
               <li key={w.id} className="border-b border-rule">
                 <button
                   type="button"
-                  onClick={() => open(i)}
+                  onClick={() => open(start + n)}
                   onMouseEnter={() => setPreview(w)}
                   onMouseLeave={() => setPreview(null)}
                   onFocus={() => setPreview(w)}
                   onBlur={() => setPreview(null)}
                   className="grid w-full cursor-pointer grid-cols-[3rem_1fr_auto] gap-6 py-4 text-left hover:text-pink-deep md:grid-cols-[3rem_2fr_1fr_6rem]"
                 >
-                  <span className="tabular-nums text-muted">({pad(i + 1)})</span>
+                  <span className="tabular-nums text-muted">({pad(start + n + 1)})</span>
                   <span className="font-serif text-xl">{w.title}</span>
                   <span className="hidden text-muted md:block">{w.kind}</span>
                   <span className="tabular-nums text-muted md:text-right">{w.year}</span>
@@ -182,6 +189,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
         {shown.length === 0 && (
           <p className="py-24 text-center text-muted">Nothing in this category yet.</p>
         )}
+        <Pagination page={page} pages={pages} anchor="works" />
       </section>
 
       {/* List view: a small print follows the row being read */}

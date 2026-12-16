@@ -28,12 +28,13 @@ export function useSearch() {
 
 /**
  * Updates the query string; Next.js keeps its router in sync with native history calls.
- * `push` adds a history entry (marked `viewer`) instead of replacing the current one.
+ * `push` adds a history entry instead of replacing the current one: "viewer" marks it as the viewer's
+ * own entry (closing steps back over it), "page" is an ordinary step Back should return through.
  */
-export function setSearch(next: URLSearchParams, push = false) {
+export function setSearch(next: URLSearchParams, push: false | "viewer" | "page" = false) {
   const qs = next.toString();
   const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-  if (push) window.history.pushState({ viewer: true }, "", url);
+  if (push) window.history.pushState(push === "viewer" ? { viewer: true } : null, "", url);
   else window.history.replaceState(window.history.state?.viewer ? { viewer: true } : null, "", url);
   window.dispatchEvent(new Event(CHANGE));
 }
@@ -59,7 +60,7 @@ export function useWorkParam(works: Work[]) {
     if (i < 0) next.delete("work");
     else next.set("work", works[i].slug);
     // Opening pushes an entry; moving between series replaces it
-    setSearch(next, i >= 0 && index < 0);
+    setSearch(next, i >= 0 && index < 0 && "viewer");
   };
 
   return { index, open, close: () => open(-1) };

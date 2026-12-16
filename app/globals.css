@@ -200,6 +200,17 @@ html.intro-seen .intro-curtain {
   transition-duration: 0.26s;
 }
 
+/* Set by the layout's inline script on ?page=2+; Pagination clears it. The animation is the fallback if JS never runs. */
+html.paged #works {
+  visibility: hidden;
+  animation: paged-reveal 0s 3s forwards;
+}
+@keyframes paged-reveal {
+  to {
+    visibility: visible;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-curtain {
     display: none;

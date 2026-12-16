@@ -43,6 +43,8 @@ export const metadata: Metadata = {
 
 // Show the brandmark curtain once per visit; set before paint so it never flashes.
 const introScript = `try{if(sessionStorage.getItem('de-intro'))document.documentElement.classList.add('intro-seen');sessionStorage.setItem('de-intro','1')}catch(e){}`;
+// Rooms are rendered once, at page 1: a link to a later page hides the works until that page has replaced it
+const pagedScript = `if(/[?&]page=([2-9]|\\d\\d)/.test(location.search))document.documentElement.classList.add('paged');`;
 // Marks a .develop photo as arrived the moment it loads, so it never waits for React to hydrate
 const developScript = `document.addEventListener('load',function(e){var t=e.target;if(t.classList&&t.classList.contains('develop'))t.setAttribute('data-loaded','true')},true);`;
 
@@ -56,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${garamond.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript + developScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript + pagedScript + developScript }} />
         <noscript>
           <style>{`.develop{opacity:1;filter:none}.intro-curtain{display:none}`}</style>
         </noscript>
