@@ -1,17 +1,39 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Photo from "@/components/Photo";
 import WorkViewer from "@/components/WorkViewer";
-import { labelOf, type Work } from "@/lib/works";
+import { type Work } from "@/lib/works";
 import { setSearch, useSearch, useWorkParam } from "@/lib/useWorkParam";
+
+/**
+ * Where each print hangs on the scattered wall, as a repeating pattern of rows with two prints each.
+ * start: first of 12 columns; span: columns for a landscape print (portraits take one less); drop: rem from the row top.
+ */
+const WALL: { start: number; span: number; drop: number }[] = [
+  { start: 2, span: 3, drop: 7 },
+  { start: 7, span: 3, drop: 0 },
+  { start: 4, span: 4, drop: 3 },
+  { start: 10, span: 3, drop: 0 },
+  { start: 1, span: 3, drop: 2 },
+  { start: 6, span: 4, drop: 9 },
+  { start: 3, span: 3, drop: 1 },
+  { start: 9, span: 3, drop: 6 },
+];
+// Phones: one print per row, drifting left and right across 6 columns
+const PHONE = ["1 / span 4", "3 / span 4", "2 / span 4", "1 / span 5", "2 / span 5"];
+
+const OPEN_DELAY = 260;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function PersonalProjectClient({ works }: { works: Work[] }) {
   const params = useSearch();
   const category = params.get("category");
-  const view = params.get("view") === "list" ? "list" : "grid";
+  const view = params.get("view") === "list" ? "list" : "wall";
   const [preview, setPreview] = useState<Work | null>(null);
+  const [opening, setOpening] = useState<number | null>(null);
+  const wallRef = useRef<HTMLUListElement>(null);
 
   // Only offer filters that actually have work behind them.
   const categories = useMemo(
@@ -23,6 +45,28 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
     [works, category],
   );
   const { index, open, close } = useWorkParam(shown);
+
+  // Touch screens have no hover: the print crossing the middle of the screen comes into colour instead
+  useEffect(() => {
+    if (view !== "wall" || window.matchMedia("(hover: hover)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-lit", e.isIntersecting)),
+      { rootMargin: "-38% 0px -38% 0px" },
+    );
+    wallRef.current?.querySelectorAll(".wall-print").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [view, shown]);
+
+  const lift = (i: number) => {
+    if (opening !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return open(i);
+    setOpening(i);
+    // The viewer covers the wall as it opens, so the wall can settle back behind it
+    setTimeout(() => {
+      open(i);
+      setOpening(null);
+    }, OPEN_DELAY);
+  };
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
@@ -57,8 +101,8 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
             ))}
           </div>
           <div role="group" aria-label="Layout" className="flex gap-4">
-            <button type="button" aria-pressed={view === "grid"} onClick={() => setParam("view", null)} className={chip(view === "grid")}>
-              Grid
+            <button type="button" aria-pressed={view === "wall"} onClick={() => setParam("view", null)} className={chip(view === "wall")}>
+              Wall
             </button>
             <button type="button" aria-pressed={view === "list"} onClick={() => setParam("view", "list")} className={chip(view === "list")}>
               List
@@ -67,30 +111,50 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
         </div>
       </header>
 
-      <section aria-label="Works" className="mx-auto min-h-[50vh] max-w-[1600px] px-5 pb-24 md:px-8">
-        {view === "grid" ? (
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
-            {shown.map((w, i) => (
-              <li key={w.id}>
-                <button type="button" onClick={() => open(i)} className="group block w-full cursor-pointer text-left">
-                  {/* Dim on the frame: .develop owns the photo's own opacity */}
-                  <span className="relative block aspect-[3/2] overflow-hidden bg-paper-deep transition-opacity duration-500 group-hover:opacity-85">
-                    <Photo
-                      src={w.cover}
-                      blurDataURL={w.blur}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                      className="object-cover"
-                    />
-                  </span>
-                  <span className="label mt-3 block text-[0.9375rem]">
-                    <span className="group-hover:underline group-hover:decoration-pink group-hover:underline-offset-4">{w.title}</span>
-                    {labelOf(w) && <span className="text-muted">, {labelOf(w)}</span>}
-                  </span>
-                </button>
-              </li>
-            ))}
+      <section aria-label="Works" className="mx-auto min-h-[50vh] max-w-[1600px] px-5 pb-32 md:px-8 md:pb-48">
+        {view === "wall" ? (
+          <ul
+            ref={wallRef}
+            data-opening={opening !== null || undefined}
+            className="wall grid grid-cols-6 gap-x-4 gap-y-16 pt-8 md:grid-cols-12 md:gap-x-6 md:gap-y-12 md:pt-16"
+          >
+            {shown.map((w, i) => {
+              const slot = WALL[i % WALL.length];
+              const ratio = w.ratio ?? 3 / 2;
+              const span = ratio < 1 ? slot.span - 1 : slot.span;
+              return (
+                <li
+                  key={w.id}
+                  className="wall-print"
+                  data-opening={opening === i || undefined}
+                  style={
+                    {
+                      "--phone": PHONE[i % PHONE.length],
+                      "--desk": `${Math.min(slot.start, 13 - span)} / span ${span}`,
+                      "--row": Math.floor(i / 2) + 1,
+                      "--drop": `${slot.drop}rem`,
+                    } as CSSProperties
+                  }
+                >
+                  <button type="button" onClick={() => lift(i)} className="block w-full cursor-pointer text-left">
+                    <span className="wall-frame relative block overflow-hidden bg-paper-deep" style={{ aspectRatio: ratio }}>
+                      <Photo
+                        src={w.cover}
+                        blurDataURL={w.blur}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 70vw, 34vw"
+                        className="object-cover"
+                      />
+                    </span>
+                    <span className="label mt-2.5 flex gap-2 text-[0.9375rem]">
+                      <span className="tabular-nums text-muted">({pad(i + 1)})</span>
+                      <span className="wall-title">{w.title}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <ul className="label border-t border-rule text-base">
@@ -103,8 +167,9 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
                   onMouseLeave={() => setPreview(null)}
                   onFocus={() => setPreview(w)}
                   onBlur={() => setPreview(null)}
-                  className="grid w-full cursor-pointer grid-cols-[1fr_auto] gap-6 py-4 text-left hover:text-pink-deep md:grid-cols-[2fr_1fr_6rem]"
+                  className="grid w-full cursor-pointer grid-cols-[3rem_1fr_auto] gap-6 py-4 text-left hover:text-pink-deep md:grid-cols-[3rem_2fr_1fr_6rem]"
                 >
+                  <span className="tabular-nums text-muted">({pad(i + 1)})</span>
                   <span className="font-serif text-xl">{w.title}</span>
                   <span className="hidden text-muted md:block">{w.kind}</span>
                   <span className="tabular-nums text-muted md:text-right">{w.year}</span>
@@ -122,7 +187,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
       {/* List view: a small print follows the row being read */}
       {view === "list" && preview && (
         <div aria-hidden className="pointer-events-none fixed bottom-20 right-5 z-40 hidden w-72 border border-rule bg-paper p-2 lg:block">
-          <span className="relative block aspect-[3/2]">
+          <span className="relative block" style={{ aspectRatio: preview.ratio ?? 3 / 2 }}>
             <Image src={preview.cover} alt="" fill sizes="288px" className="object-cover" />
           </span>
         </div>
