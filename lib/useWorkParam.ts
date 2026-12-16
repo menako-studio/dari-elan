@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { Work } from "@/lib/works";
 
 // The query string, read without useSearchParams: that hook turns a statically rendered room into a
@@ -17,6 +17,12 @@ const subscribe = (onChange: () => void) => {
 
 export function useSearch() {
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
+  // Arriving by a Next.js <Link>, the router writes the new URL only after this page has rendered and fires
+  // no event, so the first read is the previous page's query: read again once that commit has settled.
+  useEffect(() => {
+    const t = setTimeout(() => window.dispatchEvent(new Event(CHANGE)));
+    return () => clearTimeout(t);
+  }, []);
   return useMemo(() => new URLSearchParams(search), [search]);
 }
 
