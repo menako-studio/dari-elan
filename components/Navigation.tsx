@@ -18,6 +18,8 @@ export default function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  // The footer repeats the rooms and the contact line: once it shows, the header steps aside
+  const [atFooter, setAtFooter] = useState(false);
   const home = pathname === "/";
   // Home opens on a full-bleed photograph: the header floats over it in white (BIM background control)
   // and settles onto paper once the visitor scrolls past it.
@@ -56,11 +58,22 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [home]);
 
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [pathname]);
+
   return (
     <>
       <header
         ref={headerRef}
-        className={`label z-50 w-full border-b text-[0.9375rem] transition-colors duration-500 ${
+        inert={atFooter && !open}
+        className={`label z-50 w-full border-b text-[0.9375rem] transition-[color,background-color,border-color,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          atFooter && !open ? "-translate-y-full" : ""
+        } ${
           home ? "fixed inset-x-0 top-0" : "sticky top-0"
         } ${overPhoto ? "border-transparent text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]" : "border-rule bg-paper/95 text-ink backdrop-blur-sm"}`}
       >

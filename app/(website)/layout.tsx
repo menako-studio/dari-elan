@@ -83,7 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <AmbientAudioPlayer />
 
-        <footer className="border-t border-rule">
+        <footer id="site-footer" className="border-t border-rule">
           <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-16 md:grid-cols-12 md:px-8 md:py-24">
             <div className="md:col-span-7">
               <p className="max-w-[18ch] font-serif text-[2rem] leading-[1.15] md:text-[2.75rem]">
