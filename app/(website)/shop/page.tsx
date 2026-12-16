@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Photo from "@/components/Photo";
-import { getPrints, inquiryHref } from "@/lib/works";
+import { getPrints } from "@/lib/data";
+import { inquiryHref } from "@/lib/works";
 
 export const revalidate = 60;
 export const metadata: Metadata = { title: "Prints" };

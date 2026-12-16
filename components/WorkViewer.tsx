@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import Brandmark from "@/components/Brandmark";
 import { inquiryHref, labelOf, type Work } from "@/lib/works";
 
 interface Props {
@@ -72,12 +73,12 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
           {work && (
             <div className="label grid h-[100svh] grid-rows-[auto_1fr_auto] gap-4 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-[0.9375rem] md:px-8 md:pt-6 md:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
               <div className="flex items-baseline justify-between">
-                <Dialog.Close className="cursor-pointer hover:text-pink-deep">Index</Dialog.Close>
+                <Dialog.Close className="cursor-pointer py-2 hover:text-pink-deep">Index</Dialog.Close>
                 <nav aria-label="Frames" className="flex gap-5">
-                  <button type="button" onClick={back} disabled={atStart} className="cursor-pointer hover:text-pink-deep disabled:cursor-default disabled:text-muted/50">
+                  <button type="button" onClick={back} disabled={atStart} className="cursor-pointer py-2 hover:text-pink-deep disabled:cursor-default disabled:text-muted/50">
                     Back
                   </button>
-                  <button type="button" onClick={next} disabled={atEnd} className="cursor-pointer hover:text-pink-deep disabled:cursor-default disabled:text-muted/50">
+                  <button type="button" onClick={next} disabled={atEnd} className="cursor-pointer py-2 hover:text-pink-deep disabled:cursor-default disabled:text-muted/50">
                     Next
                   </button>
                 </nav>
@@ -101,6 +102,10 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                   }
                 }}
               >
+                {/* Sits behind the photograph, so it shows only until the frame has arrived */}
+                <div aria-hidden className="absolute inset-0 grid place-items-center">
+                  <Brandmark className="mark-loading h-12 w-auto text-pink" />
+                </div>
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={src}
@@ -115,7 +120,9 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       alt={`${work.title}, frame ${frame + 1} of ${total}`}
                       fill
                       sizes="(max-width: 768px) calc(100vw - 40px), 86vw"
-                      priority
+                      // Rendered in the browser only, so a <head> preload would come too late
+                      loading="eager"
+                      fetchPriority="high"
                       placeholder={frame === 0 && work.blur ? "blur" : "empty"}
                       blurDataURL={frame === 0 ? work.blur : undefined}
                       style={{ objectFit: "contain" }} // also sizes the blur preview to the photo
@@ -163,7 +170,7 @@ export default function WorkViewer({ works, index, onChange, onClose }: Props) {
                       aria-expanded={storyOpen}
                       aria-controls="work-story"
                       onClick={() => setStoryOpen(!storyOpen)}
-                      className="mt-1 cursor-pointer underline hover:text-pink-deep"
+                      className="mt-1 cursor-pointer py-1.5 underline hover:text-pink-deep"
                     >
                       {storyOpen ? "Story –" : "Story +"}
                     </button>

@@ -1,10 +1,14 @@
 "use client";
 
 import Photo from "@/components/Photo";
-import WorkViewer from "@/components/WorkViewer";
+import dynamic from "next/dynamic";
 import Pagination, { usePage } from "@/components/Pagination";
 import { inquiryHref, labelOf, type Work } from "@/lib/works";
 import { useWorkParam } from "@/lib/useWorkParam";
+
+// The viewer (Radix dialog + framer-motion) renders nothing until a work opens, so its code
+// loads after the room hydrates instead of delaying the first paint.
+const WorkViewer = dynamic(() => import("@/components/WorkViewer"), { ssr: false });
 
 // Eight stories a page keeps the room to a walk, not a scroll marathon
 const PER_PAGE = 8;
@@ -44,7 +48,8 @@ export default function CommercialClient({ works }: { works: Work[] }) {
                     alt=""
                     fill
                     sizes="(max-width: 768px) calc(100vw - 40px), 66vw"
-                    priority={n === 0}
+                    preload={n === 0}
+                    fetchPriority={n === 0 ? "high" : undefined}
                     className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                   />
                 </button>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Brandmark from "@/components/Brandmark";
 import Photo from "@/components/Photo";
 import { LOCAL_BLUR } from "@/lib/blur";
@@ -25,11 +24,12 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative h-[70svh] min-h-[420px] w-full overflow-hidden bg-ink">
-        <Image
+        <Photo
           src="/images/slowly.jpg"
           alt="Light moving across dark water"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           placeholder="blur"
           blurDataURL={LOCAL_BLUR["/images/slowly.jpg"]}

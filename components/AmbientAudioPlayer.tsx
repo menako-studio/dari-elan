@@ -55,7 +55,7 @@ export default function AmbientAudioPlayer() {
   if (!inRoom) return null;
 
   return (
-    <div className="label fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 flex items-center gap-4 border border-rule bg-paper/95 px-4 py-2.5 text-[0.9375rem] backdrop-blur-sm">
+    <div className="label fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 flex items-center gap-4 border border-rule bg-paper/95 px-4 text-[0.9375rem] backdrop-blur-sm">
       {/* pointerdown here must not count as the "first gesture" that turns the sound on */}
       <button
         type="button"
@@ -63,7 +63,7 @@ export default function AmbientAudioPlayer() {
         onKeyDown={(e) => e.stopPropagation()}
         onClick={toggle}
         aria-pressed={playing}
-        className="cursor-pointer hover:text-pink-deep"
+        className="cursor-pointer py-3 hover:text-pink-deep"
       >
         {playing ? "Sound on" : "Sound off"}
       </button>

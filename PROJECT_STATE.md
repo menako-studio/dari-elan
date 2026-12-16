@@ -24,8 +24,8 @@
 - `app/(website)/shop/page.tsx`: "Prints", an inquiry catalogue (no cart). Each print links to email, or to a store URL if set in Sanity. Optional `format` (Print / Postcard / Framed print) shows under the title.
 - `components/WorkViewer.tsx`: single-frame viewer opened with `?work=<slug>` (Index / Back / Next, arrow keys, caption bottom-left, "Story +", counter "1 / N").
 - `components/Photo.tsx`: `next/image` wrapper with the "develop" fade-in.
-- `components/Navigation.tsx`, `BrandLogo.tsx`, `Brandmark.tsx` (generated 1:1 from `public/images/darielan-brandmark-pink.svg`), `AmbientAudioPlayer.tsx` (only on `/personal-project`; Nujabes loop, starts on entry or first gesture).
-- `lib/works.ts`: types, Sanity fetch with mock fallback, `ROOM_PATH`, `CONTACT_EMAIL`, `inquiryHref()`.
+- `components/Navigation.tsx`, `BrandLogo.tsx`, `Brandmark.tsx` (a CSS mask over `public/images/brandmark-mask.svg`, traced 1:1 from `darielan-brandmark-pink.svg`), `AmbientAudioPlayer.tsx` (only on `/personal-project`; Nujabes loop, starts on entry or first gesture).
+- `lib/works.ts`: types, `ROOM_PATH`, `CONTACT_EMAIL`, `labelOf()`, `inquiryHref()`. Client-safe: no data in it. `lib/data.ts`: Sanity fetch with mock/Behance fallback (server pages only). `components/Pagination.tsx`: `?page=n` links for Commercial and Personal.
 - `sanity/`: schemas (`commercialProject`, `personalProject`, `product`), GROQ queries.
 
 ## 4. Content rules

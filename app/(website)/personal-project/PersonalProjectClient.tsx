@@ -3,10 +3,14 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Photo from "@/components/Photo";
-import WorkViewer from "@/components/WorkViewer";
+import dynamic from "next/dynamic";
 import Pagination, { usePage } from "@/components/Pagination";
 import { type Work } from "@/lib/works";
 import { setSearch, useSearch, useWorkParam } from "@/lib/useWorkParam";
+
+// The viewer (Radix dialog + framer-motion) renders nothing until a work opens, so its code
+// loads after the room hydrates instead of delaying the first paint.
+const WorkViewer = dynamic(() => import("@/components/WorkViewer"), { ssr: false });
 
 /**
  * Where each print hangs on the scattered wall, as a repeating pattern of rows with two prints each.
@@ -83,7 +87,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
   };
 
   const chip = (active: boolean) =>
-    `cursor-pointer transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
+    `cursor-pointer py-2 transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
 
   return (
     <>
@@ -96,7 +100,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
         </div>
 
         <div className="label mt-12 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 border-t border-rule pt-5 text-base">
-          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6 gap-y-2">
+          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6">
             <button type="button" aria-pressed={!category} onClick={() => setParam("category", null)} className={chip(!category)}>
               All ({works.length})
             </button>
