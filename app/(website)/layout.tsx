@@ -41,12 +41,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Show the brandmark curtain once per visit; set before paint so it never flashes.
-const introScript = `try{if(sessionStorage.getItem('de-intro'))document.documentElement.classList.add('intro-seen');sessionStorage.setItem('de-intro','1')}catch(e){}`;
+// Load curtain: lifts (html.loaded) when the page and its first photograph have loaded, but not before a minimum
+// time (1.4s on a first visit, 0.6s on later loads) so it reads as intent, and never later than 8s.
+const introScript = `(function(){var d=document.documentElement,t0=Date.now(),seen=0,done=0;try{seen=sessionStorage.getItem('de-intro');sessionStorage.setItem('de-intro','1')}catch(e){}var min=seen?600:1400;function lift(){if(done)return;done=1;setTimeout(function(){d.classList.add('loaded')},Math.max(0,min-(Date.now()-t0)))}if(document.readyState==='complete')lift();else addEventListener('load',lift);setTimeout(lift,8000)})();`;
 // Rooms are rendered once, at page 1: a link to a later page hides the works until that page has replaced it
 const pagedScript = `if(/[?&]page=([2-9]|\\d\\d)/.test(location.search))document.documentElement.classList.add('paged');`;
 // Marks a .develop photo as arrived the moment it loads, so it never waits for React to hydrate
-const developScript = `document.addEventListener('load',function(e){var t=e.target;if(t.classList&&t.classList.contains('develop'))t.setAttribute('data-loaded','true')},true);`;
+// A failed photo is marked too, so its loader stops instead of spinning forever.
+const developScript = `['load','error'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;if(t.classList&&t.classList.contains('develop'))t.setAttribute('data-loaded',e.type==='load'?'true':'error')},true)});`;
 
 const ELSEWHERE = [
   { href: "https://www.instagram.com/elanbudikusumah", label: "Instagram" },
@@ -60,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript + pagedScript + developScript }} />
         <noscript>
-          <style>{`.develop{opacity:1;filter:none}.intro-curtain{display:none}`}</style>
+          <style>{`.develop{opacity:1;filter:none}.intro-curtain{display:none}:has(>.develop)::after{display:none}`}</style>
         </noscript>
         <script
           type="application/ld+json"
@@ -68,10 +70,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body suppressHydrationWarning className="flex min-h-screen flex-col bg-paper text-ink">
-        <div className="intro-curtain" aria-hidden="true">
+        <div className="intro-curtain" role="status">
           <div className="flex flex-col items-center gap-6">
-            <Brandmark className="h-20 w-auto text-pink" />
+            <Brandmark className="mark-loading h-20 w-auto text-pink" />
             <p className="font-serif text-xl italic">to be the link between humans and memories.</p>
+            <span className="sr-only">Loading</span>
           </div>
         </div>
 

@@ -97,9 +97,10 @@
   }
 }
 
-/* First-visit curtain: CSS-only so it never waits for hydration.
-   Mark and tagline leave before the paper does, so they never sit over the page's own text.
-   0-0.7s mark in, hold, 0.95-1.25s mark out, 1.2-2s paper lifts (same 2s total as before). */
+/* Load curtain: the brandmark fills like ink rising in a stamp while the page and its first photograph arrive.
+   CSS-only, so it paints before hydration. The head script adds html.loaded once the page has loaded and a
+   minimum time has passed (long enough to read as intent, never a flash); a 10s CSS failsafe lifts it even if
+   that script never runs. Shown on every full load, not only the first visit. */
 .intro-curtain {
   position: fixed;
   inset: 0;
@@ -108,26 +109,23 @@
   place-items: center;
   background: var(--color-paper);
   pointer-events: none;
-  animation: curtain-lift 0.8s var(--ease-gallery) 1.2s forwards;
+  transition:
+    opacity 0.8s var(--ease-gallery),
+    visibility 0s 0.8s;
+  animation: curtain-failsafe 0.8s var(--ease-gallery) 10s forwards;
 }
 .intro-curtain > div {
-  animation:
-    curtain-mark 0.7s var(--ease-gallery) both,
-    curtain-mark-out 0.3s ease-in 0.95s forwards;
+  animation: curtain-mark 0.7s var(--ease-gallery) both;
 }
-html.intro-seen .intro-curtain {
-  display: none;
+html.loaded .intro-curtain {
+  opacity: 0;
+  visibility: hidden;
 }
 
-@keyframes curtain-lift {
+@keyframes curtain-failsafe {
   to {
     opacity: 0;
     visibility: hidden;
-  }
-}
-@keyframes curtain-mark-out {
-  to {
-    opacity: 0;
   }
 }
 @keyframes curtain-mark {
@@ -135,6 +133,61 @@ html.intro-seen .intro-curtain {
     opacity: 0;
     transform: translateY(8px);
   }
+}
+
+/* The brandmark as a loader: a pale stamp that fills from the bottom, holds, and lets go.
+   Put .mark-loading on <Brandmark>; colour still comes from currentColor. */
+.mark-loading {
+  background-color: transparent;
+  background-image: linear-gradient(
+    to top,
+    currentColor 50%,
+    color-mix(in srgb, currentColor 22%, transparent) 50%
+  );
+  background-size: 100% 200%;
+  animation: mark-fill 1.9s var(--ease-gallery) infinite;
+}
+@keyframes mark-fill {
+  0% {
+    background-position: 0 0;
+    opacity: 0;
+  }
+  10% {
+    background-position: 0 0;
+    opacity: 1;
+  }
+  65%,
+  85% {
+    background-position: 0 100%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0 100%;
+    opacity: 0;
+  }
+}
+
+/* A photograph still on its way shows the stamp in the middle of its frame, so the visitor can tell it is
+   loading rather than missing. Photo's frame is always positioned (next/image fill requires it). */
+:has(> .develop:not([data-loaded]))::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 1.75rem;
+  aspect-ratio: 76.39 / 95.2;
+  translate: -50% -50%;
+  pointer-events: none;
+  color: var(--color-pink);
+  mask: url("/images/brandmark-mask.svg") center / contain no-repeat;
+  background-image: linear-gradient(
+    to top,
+    currentColor 50%,
+    color-mix(in srgb, currentColor 22%, transparent) 50%
+  );
+  background-size: 100% 200%;
+  animation: mark-fill 1.9s var(--ease-gallery) infinite;
 }
 
 /* Personal room: a scattered wall. Prints rest desaturated and a little dark, so the room stays quiet;
@@ -211,13 +264,47 @@ html.paged #works {
   }
 }
 
+/* Header over a full-bleed photograph. A page opts in with [data-hero] (Home); the header then floats out of
+   the flow, transparent and white, until Navigation sets data-solid. Pure CSS on the DOM, so server HTML and
+   first paint agree whatever usePathname reports. */
+body:has([data-hero]) .site-header {
+  position: fixed;
+}
+body:has([data-hero]) .site-header:not([data-solid]) {
+  border-color: transparent;
+  background-color: transparent;
+  backdrop-filter: none;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+body:has([data-hero]) .site-header:not([data-solid]) .nav-link:hover {
+  color: rgb(255 255 255 / 0.7);
+}
+body:has([data-hero]) .site-header:not([data-solid]) .nav-cta {
+  border-color: rgb(255 255 255 / 0.7);
+}
+body:has([data-hero]) .site-header:not([data-solid]) .nav-cta:hover {
+  background-color: #fff;
+  color: var(--color-ink);
+}
+
 .brandmark {
   mask: url("/images/brandmark-mask.svg") center / contain no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-curtain {
-    display: none;
+  /* No motion, but still say "loading": the stamp rests, half filled, and the curtain still waits for the page */
+  .intro-curtain > div {
+    animation: none;
+  }
+  .mark-loading,
+  :has(> .develop:not([data-loaded]))::after {
+    animation: none !important;
+    background-position: 0 50%;
+  }
+  .intro-curtain,
+  html.loaded .intro-curtain {
+    transition-duration: 0.01ms !important;
   }
   .develop {
     opacity: 1;

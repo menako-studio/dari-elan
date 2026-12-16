@@ -87,7 +87,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
   };
 
   const chip = (active: boolean) =>
-    `cursor-pointer transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
+    `cursor-pointer py-2 transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
 
   return (
     <>
@@ -100,7 +100,7 @@ export default function PersonalProjectClient({ works }: { works: Work[] }) {
         </div>
 
         <div className="label mt-12 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4 border-t border-rule pt-5 text-base">
-          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6 gap-y-2">
+          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-x-6">
             <button type="button" aria-pressed={!category} onClick={() => setParam("category", null)} className={chip(!category)}>
               All ({works.length})
             </button>

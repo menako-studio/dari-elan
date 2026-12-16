@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Brandmark from "@/components/Brandmark";
 import type { Film } from "@/lib/films";
 
 const src = (f: Film) => `/films/${f.slug}.mp4`;
@@ -9,6 +10,8 @@ const src = (f: Film) => `/films/${f.slug}.mp4`;
 export default function FilmClient({ films }: { films: Film[] }) {
   const [kind, setKind] = useState<string | null>(null);
   const [playing, setPlaying] = useState<Film | null>(null);
+  // True from opening a film until it plays, and whenever it stalls to buffer
+  const [buffering, setBuffering] = useState(false);
   const wallRef = useRef<HTMLUListElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -42,11 +45,12 @@ export default function FilmClient({ films }: { films: Film[] }) {
 
   const show = (f: Film) => {
     setPlaying(f);
+    setBuffering(true);
     dialogRef.current?.showModal();
   };
 
   const chip = (active: boolean) =>
-    `cursor-pointer transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
+    `cursor-pointer py-2 transition-colors ${active ? "text-ink underline decoration-pink underline-offset-4" : "text-muted hover:text-ink"}`;
 
   return (
     <>
@@ -58,7 +62,7 @@ export default function FilmClient({ films }: { films: Film[] }) {
             move; open it to hear it.
           </p>
         </div>
-        <div role="group" aria-label="Filter by kind" className="label mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-5 text-base">
+        <div role="group" aria-label="Filter by kind" className="label mt-12 flex flex-wrap gap-x-6 border-t border-rule pt-5 text-base">
           <button type="button" aria-pressed={!kind} onClick={() => setKind(null)} className={chip(!kind)}>
             All ({films.length})
           </button>
@@ -132,8 +136,17 @@ export default function FilmClient({ films }: { films: Film[] }) {
                 controls
                 autoPlay
                 playsInline
+                onCanPlay={() => setBuffering(false)}
+                onPlaying={() => setBuffering(false)}
+                onWaiting={() => setBuffering(true)}
                 className="h-full w-full object-contain"
               />
+              {buffering && (
+                <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center">
+                  <Brandmark className="mark-loading h-14 w-auto text-pink" />
+                  <span className="sr-only">Loading film</span>
+                </div>
+              )}
             </div>
           </div>
         )}

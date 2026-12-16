@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Brandmark from "@/components/Brandmark";
 import Photo from "@/components/Photo";
 import { LOCAL_BLUR } from "@/lib/blur";
 import { labelOf, ROOM_PATH, type Work } from "@/lib/works";
@@ -14,6 +15,8 @@ export default function HomeClient({ works }: { works: Work[] }) {
   const [paused, setPaused] = useState(false);
   // Only fetch a wall photo once it is showing or next in line, not all of them up front.
   const [mounted, setMounted] = useState(() => new Set([0, 1]));
+  // Wall photographs that have arrived; until the showing one has, the stamp loader sits on the wall
+  const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
   const setActive = (i: number) => {
     setActiveState(i);
     setMounted((m) => (m.has(i) && m.has((i + 1) % works.length) ? m : new Set([...m, i, (i + 1) % works.length])));
@@ -31,7 +34,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
 
   return (
     <>
-      <section aria-label="Exhibition entrance" className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-ink text-white">
+      <section aria-label="Exhibition entrance" data-hero className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-ink text-white">
         {works.map((w, i) => mounted.has(i) && (
           <Image
             key={w.id}
@@ -44,17 +47,25 @@ export default function HomeClient({ works }: { works: Work[] }) {
             sizes="100vw"
             placeholder={w.blur ? "blur" : "empty"}
             blurDataURL={w.blur}
+            onLoad={() => setLoaded((l) => (l.has(i) ? l : new Set(l).add(i)))}
             className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
             }`}
           />
         ))}
+        <h1 className="sr-only">dari elan: photographs by Elan Budikusumah</h1>
+        {!loaded.has(active) && (
+          <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center">
+            <Brandmark className="mark-loading h-14 w-auto text-white" />
+            <span className="sr-only">Loading photograph</span>
+          </div>
+        )}
         {/* Scrims keep the wall labels legible on bright photographs */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-black/80 via-black/55 to-transparent md:h-[75%] md:via-black/45" />
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-black/35 to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1600px] [text-shadow:0_1px_14px_rgba(0,0,0,0.5)] flex-col gap-10 px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] md:flex-row md:items-end md:justify-between md:px-8 md:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+        <div className="relative mx-auto flex w-full max-w-[1600px] [text-shadow:0_1px_14px_rgba(0,0,0,0.5)] flex-col gap-10 px-5 pt-24 pb-[calc(2rem+env(safe-area-inset-bottom))] lg:flex-row lg:items-end lg:justify-between md:px-8 md:pt-28 md:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
           <nav
             aria-label="Index of works"
             onMouseEnter={() => setPaused(true)}
@@ -82,7 +93,7 @@ export default function HomeClient({ works }: { works: Work[] }) {
             </ul>
           </nav>
 
-          <div className="max-w-sm md:text-right">
+          <div className="max-w-sm lg:shrink-0 lg:text-right">
             <p className="font-serif text-2xl italic leading-snug md:text-[1.75rem]">
               to be the link between humans and memories.
             </p>

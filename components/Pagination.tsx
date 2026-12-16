@@ -57,7 +57,7 @@ export default function Pagination({ page, pages, anchor }: { page: number; page
     // 44px targets; "Next" keeps its text on the right edge
     const step = `inline-flex min-h-11 min-w-11 items-center underline-offset-4 transition-colors ${n > page ? "justify-end" : ""}`;
     return n < 1 || n > pages ? (
-      <span aria-hidden className={`${step} text-muted/50`}>{label}</span>
+      <span role="link" aria-disabled="true" className={`${step} text-muted/50`}>{label}</span>
     ) : (
       <a href={href(n).url} onClick={(e) => go(e, n)} className={`${step} underline decoration-rule hover:text-pink-deep`}>
         {label}
