@@ -101,6 +101,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <ul className="space-y-2">
                 <li><Link href="/commercial" className="hover:text-pink-deep">Commercial</Link></li>
                 <li><Link href="/personal-project" className="hover:text-pink-deep">Personal</Link></li>
+                <li><Link href="/film" className="hover:text-pink-deep">Film</Link></li>
+                <li><Link href="/journal" className="hover:text-pink-deep">Journal</Link></li>
                 <li><Link href="/about" className="hover:text-pink-deep">About</Link></li>
                 <li><Link href="/shop" className="hover:text-pink-deep">Prints</Link></li>
               </ul>

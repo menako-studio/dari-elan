@@ -10,6 +10,8 @@ import { CONTACT_EMAIL } from "@/lib/works";
 const LINKS = [
   { href: "/commercial", label: "Commercial" },
   { href: "/personal-project", label: "Personal" },
+  { href: "/film", label: "Film" },
+  { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
   { href: "/shop", label: "Prints" },
 ];
@@ -82,7 +84,7 @@ export default function Navigation() {
             <BrandLogo className="h-7 w-auto md:h-8" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {LINKS.map(({ href, label }) => {
               const active = pathname.startsWith(href);
               return (
@@ -114,7 +116,7 @@ export default function Navigation() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="relative z-10 cursor-pointer py-2 md:hidden"
+            className="relative z-10 cursor-pointer py-2 lg:hidden"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -126,7 +128,7 @@ export default function Navigation() {
         <div
           ref={sheetRef}
           id="mobile-menu"
-          className="fixed inset-0 z-[45] flex flex-col bg-paper px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-ink md:hidden"
+          className="fixed inset-0 z-[45] flex flex-col overflow-y-auto bg-paper px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-ink lg:hidden"
         >
           <nav aria-label="Main" className="flex flex-col">
             {LINKS.map(({ href, label }) => {
