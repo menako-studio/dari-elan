@@ -34,6 +34,8 @@ export interface Print {
   blur?: string;
   /** Width / height of the photograph, so its mat can fit it exactly. */
   ratio?: number;
+  /** Print, Postcard or Framed print. */
+  format?: string;
   description?: string;
   price?: string;
   link?: string;
@@ -106,6 +108,7 @@ export const getWorks = (room: Room) =>
 interface SanityProduct {
   _id: string;
   title: string;
+  format?: string;
   description?: string;
   price?: string;
   link?: string;
@@ -118,7 +121,7 @@ export const getPrints = () =>
   fetchOr<Print>(getProductsQuery, MOCK_PRINTS, (p: SanityProduct) => {
     const image = src(p.mainImage, 1600);
     return image
-      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, description: p.description, price: p.price, link: p.link }
+      ? { id: p._id, title: p.title, image, blur: p.lqip, ratio: p.ratio, format: p.format, description: p.description, price: p.price, link: p.link }
       : null;
   });
 

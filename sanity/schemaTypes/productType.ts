@@ -37,6 +37,13 @@ export const productType = defineType({
       of: [{type: 'image', options: {hotspot: true}}],
     }),
     defineField({
+      name: 'format',
+      title: 'Format',
+      description: 'What the visitor receives. Shown under the title in Prints.',
+      type: 'string',
+      options: {list: ['Print', 'Postcard', 'Framed print'], layout: 'radio'},
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'text',

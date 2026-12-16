@@ -43,6 +43,7 @@ export const getProductsQuery = groq`
     "lqip": mainImage.asset->metadata.lqip,
     "ratio": mainImage.asset->metadata.dimensions.aspectRatio,
     gallery,
+    format,
     description,
     details,
     price,

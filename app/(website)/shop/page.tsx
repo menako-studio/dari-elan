@@ -42,6 +42,7 @@ export default async function ShopPage() {
               </div>
             </div>
             <h2 className="mt-5 font-serif text-[1.625rem] leading-tight">{p.title}</h2>
+            {p.format && <p className="label mt-1.5 text-[0.9375rem] text-muted">{p.format}</p>}
             {p.description && <p className="mt-2 text-muted">{p.description}</p>}
             {p.price && <p className="label mt-2 text-base">{p.price}</p>}
             <a
